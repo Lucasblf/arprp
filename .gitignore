@@ -1,0 +1,15 @@
+# Senhas e chaves (nunca enviar ao GitHub)
+.env
+.env.*
+!.env.example
+
+# Dependências e builds
+node_modules/
+.next/
+out/
+build/
+.vercel/
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,45 @@
+# ARPA-RP — site com painel administrativo
+
+Site da **Associação Riopretense Pró Atletismo (ARPA-RP)**, de São José do Rio Preto, que oferece aulas gratuitas de atletismo para crianças e jovens.
+
+## Origem
+
+O projeto começou como trabalho de extensão do curso de Informática para Negócios da Fatec Rio Preto (2026), desenvolvido por Lucas Bandeira Lima Ferreira, Laura de Carvalho Vicente e Thiago Luis Pereira, como um site estático em HTML e CSS.
+
+A partir dessa base, o desenvolvimento continua com **Lucas Bandeira Lima Ferreira**, transformando o site em um sistema que a própria associação consegue atualizar, sem mexer em código.
+
+## O que vai ter de novo
+
+**Painel administrativo com login**
+- Área restrita com usuário e senha (senha guardada de forma criptografada).
+- Apenas administradores autorizados conseguem alterar o site.
+
+**Conteúdo editável por formulários prontos**
+- **Notícias:** adicionar notícia com título, data, descrição e várias fotos; a página é criada automaticamente.
+- **Destaques:** escolher quais notícias aparecem em destaque na página inicial.
+- **Diretoria:** adicionar, editar ou remover pessoas (nome, função e foto).
+- **Carrossel e patrocinadores:** incluir, trocar ou reordenar imagens e logos.
+- **Textos do site:** alterar horários, endereço e outras informações.
+
+**Imagens enviadas pelo próprio cliente**
+- Upload direto pelo painel, com armazenamento em nuvem e otimização automática.
+
+**Banco de dados**
+- Todo o conteúdo fica salvo em banco de dados, e o site busca as informações de lá.
+
+**Domínio próprio**
+- Publicado na Vercel; futuramente com endereço .com.br.
+
+## Tecnologias
+
+| Parte | Tecnologia |
+|---|---|
+| Site e painel | HTML, CSS, JavaScript e Next.js |
+| Banco de dados | PostgreSQL (Neon) |
+| Imagens | Cloudinary |
+| Hospedagem | Vercel |
+| Versionamento | Git e GitHub |
+
+## Status
+
+🚧 Em desenvolvimento. Esta primeira versão é o site estático original, que serve de base para o novo sistema.
