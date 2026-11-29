@@ -42,4 +42,22 @@ A partir dessa base, o desenvolvimento continua com **Lucas Bandeira Lima Ferrei
 
 ## Status
 
-🚧 Em desenvolvimento. Esta primeira versão é o site estático original, que serve de base para o novo sistema.
+🚧 Em desenvolvimento. O site já roda em Next.js com o mesmo visual do site original; banco de dados e painel vêm a seguir.
+
+## Como rodar no computador
+
+```bash
+npm install
+npm run dev
+```
+
+Depois abra http://localhost:3000.
+
+## Onde fica cada coisa
+
+| Pasta | O que tem |
+|---|---|
+| `app/` | as páginas do site (`page.js` = página inicial; `noticias/...` = páginas de notícia) |
+| `components/` | pedaços repetidos: header, menu do celular, carrossel, inscrição, rodapé, molde da notícia |
+| `styles/` | os CSS originais (`geral.css` + um por página) |
+| `public/img/` | as imagens |
