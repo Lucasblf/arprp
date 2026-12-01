@@ -36,7 +36,7 @@ export default function Topo({ whatsapp }) {
       >
         <a className="topo-marca" href="#inicio" onClick={() => setAberto(false)}>
           <img src="/img/web/logo_sem_fundo-960.webp" alt="" width="44" height="44" />
-          <span>ARPA-RP</span>
+          <span>ARPA</span>
         </a>
 
         <nav className="topo-links" aria-label="Menu principal">

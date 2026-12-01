@@ -13,9 +13,9 @@ export const noticias = [
       ["/img/brinquedo.webp", "Crianças brincando em um tobogã inflável na pista de atletismo"],
       ["/img/chaves.webp", "Criança cumprimentando um personagem fantasiado na festa"],
       ["/img/personagens.webp", "Dois personagens fantasiados se apresentando na festa"],
-      ["/img/caixabombom.webp", "Equipe da ARPA-RP ao lado de uma mesa com caixas de bombom"],
+      ["/img/caixabombom.webp", "Equipe da ARPA ao lado de uma mesa com caixas de bombom"],
       ["/img/doces_empresa.webp", "Equipe de uma empresa de doces ao lado de sua barraca na pista durante a festa"],
-      ["/img/organizacao.webp", "Equipe da ARPA-RP reunida na pista com as caixas de bombom"],
+      ["/img/organizacao.webp", "Equipe da ARPA reunida na pista com as caixas de bombom"],
     ],
     conteudo: `<h2>Uma noite especial, repleta de alegria, amor e gratidão!</h2>
 <p>Na sexta-feira, 23 de outubro, em comemoração ao Mês das Crianças, proporcionamos uma noite inesquecível de alegria, diversão e união para as crianças e famílias do Projeto ARPA–SMEL Correndo para o Futuro, na Pista de Atletismo do Eldorado. Foi uma noite de muitos sorrisos, diversão e emoção!</p>
@@ -44,11 +44,11 @@ export const noticias = [
   {
     slug: "festa-de-fim-de-ano",
     titulo: "Festa de fim de ano",
-    etiqueta: "COMUNIDADE ARPA-RP",
+    etiqueta: "COMUNIDADE ARPA",
     data: null,
     descricao: "Encerramos mais uma temporada com gratidão, integração e muita celebração junto das famílias.",
     capa_url: "/img/carreta.webp",
-    capa_alt: "Carreta iluminada chegando à festa da ARPA-RP à noite",
+    capa_alt: "Carreta iluminada chegando à festa da ARPA à noite",
     fotos: [],
     conteudo: null,
   },
@@ -59,10 +59,10 @@ export const noticias = [
     data: null,
     descricao: "Rotina, dedicação e espírito de equipe: nossos atletas seguem treinando para novos desafios.",
     capa_url: "/img/criancas.webp",
-    capa_alt: "Grupo de crianças e adolescentes da ARPA-RP reunidos na pista de atletismo",
-    fotos: [["/img/criancas.webp", "Grupo de crianças e adolescentes da ARPA-RP reunidos na pista de atletismo"]],
+    capa_alt: "Grupo de crianças e adolescentes da ARPA reunidos na pista de atletismo",
+    fotos: [["/img/criancas.webp", "Grupo de crianças e adolescentes da ARPA reunidos na pista de atletismo"]],
     conteudo: `<p>Rotina, dedicação e espírito de equipe: nossos atletas seguem treinando para novos desafios.</p>
-<p>Os treinos da ARPA-RP acontecem às quartas e sextas-feiras, no Centro Esportivo do Eldorado, com aulas gratuitas para crianças a partir de 6 anos e adolescentes. À frente desse trabalho estão o professor Peter Camargo e Nayne Camargo, que incentivam cada atleta a descobrir sua força.</p>`,
+<p>Os treinos da ARPA acontecem às quartas e sextas-feiras, no Centro Esportivo do Eldorado, com aulas gratuitas para crianças a partir de 6 anos e adolescentes. À frente desse trabalho estão o professor Peter Camargo e Nayne Camargo, que incentivam cada atleta a descobrir sua força.</p>`,
   },
 ];
 
@@ -75,16 +75,16 @@ export const conquistas = [
     etiqueta: "12 DE OUTUBRO",
     descricao: "Jeovane da Rocha conquistou a medalha de bronze nos 1.500 metros masculino no dia 12 de outubro, nos Jogos Abertos do Interior!",
     imagem_url: "/img/jeovany_bronze_1500.webp",
-    imagem_alt: "Jeovane da Rocha mostrando a medalha de bronze, com a camiseta da ARPA-RP",
+    imagem_alt: "Jeovane da Rocha mostrando a medalha de bronze, com a camiseta da ARPA",
   },
 ];
 
 export const diretoria = [
-  ["Peter Camargo", "COORDENADOR E TREINADOR", "/img/diretoria_treinador_peter.webp", "Peter Camargo, treinador da ARPA-RP"],
-  ["Cleber", "DIRETOR", "/img/diretoria_diretor_cleber.webp", "Cleber, diretor da ARPA-RP"],
-  ["Edinho", "DIRETOR", "/img/diretoria_diretor_edinho.webp", "Edinho, diretor da ARPA-RP"],
-  ["Gabriel", "FILMMAKER", "/img/diretoria_filmmaker_gabriel.webp", "Gabriel, filmmaker da ARPA-RP"],
-  ["Lucas", "FILMMAKER", "/img/diretoria_filmmaker_lucas.webp", "Lucas, filmmaker da ARPA-RP"],
+  ["Peter Camargo", "COORDENADOR E TREINADOR", "/img/diretoria_treinador_peter.webp", "Peter Camargo, treinador da ARPA"],
+  ["Cleber", "DIRETOR", "/img/diretoria_diretor_cleber.webp", "Cleber, diretor da ARPA"],
+  ["Edinho", "DIRETOR", "/img/diretoria_diretor_edinho.webp", "Edinho, diretor da ARPA"],
+  ["Gabriel", "FILMMAKER", "/img/diretoria_filmmaker_gabriel.webp", "Gabriel, filmmaker da ARPA"],
+  ["Lucas", "FILMMAKER", "/img/diretoria_filmmaker_lucas.webp", "Lucas, filmmaker da ARPA"],
 ];
 
 export const patrocinadores = [
@@ -95,7 +95,7 @@ export const patrocinadores = [
 // [chave, valor, rótulo no painel]
 export const textos = [
   ["inicio_descricao", "Atletismo para crianças, adolescentes e atletas de alto rendimento. Uma história de dedicação ao esporte que começou em 1971.", "Texto do topo da página inicial"],
-  ["projeto_texto", "O projeto da ARPA-RP abre as portas do atletismo para crianças a partir de 5 anos e adolescentes. Com aulas lúdicas, acompanhamento próximo e muita energia, cada treino transforma movimento em confiança.", "Texto do projeto"],
+  ["projeto_texto", "O projeto da ARPA abre as portas do atletismo para crianças a partir de 5 anos e adolescentes. Com aulas lúdicas, acompanhamento próximo e muita energia, cada treino transforma movimento em confiança.", "Texto do projeto"],
   ["projeto_texto_elite", "Para os adolescentes atletas de elite, os treinos acontecem às terças e quintas-feiras, das 17h30 às 21h.", "Texto da turma de elite"],
   ["criancas_valor", "Gratuito", "Crianças: valor"],
   ["criancas_dias", "Qua. e sex.", "Crianças: dias"],

@@ -3,7 +3,7 @@ import "@/styles/prototipo.css";
 import { Movimento } from "@/components/prototipo/Animacoes";
 
 export const metadata = {
-  title: "Protótipo | ARPA-RP",
+  title: "Protótipo | ARPA",
   robots: { index: false, follow: false }, // o Google não mostra o protótipo
 };
 

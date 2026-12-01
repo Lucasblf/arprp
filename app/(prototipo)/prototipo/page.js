@@ -58,7 +58,6 @@ export default async function Prototipo() {
     buscarTextos(),
   ]);
   const anos = new Date().getFullYear() - 1971;
-  const idadeMinima = t.criancas_idade?.match(/\d+/)?.[0] ?? "5"; // "A partir de 5 anos" -> 5
   const enderecoMapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${t.endereco_rua}, São José do Rio Preto - SP`
   )}`;
@@ -71,7 +70,7 @@ export default async function Prototipo() {
         <Hero descricao={t.inicio_descricao} whatsapp={t.whatsapp_link} />
 
         {/* NÚMEROS */}
-        <section className="numeros" id="numeros" aria-label="A ARPA-RP em números">
+        <section className="numeros" id="numeros" aria-label="A ARPA em números">
           <Escalonar className="numeros-caixa conteudo" intervalo={0.1}>
             <Item className="numero">
               <strong><Contador valor={anos} /></strong>
@@ -100,12 +99,9 @@ export default async function Prototipo() {
                 src="/img/web/criancas-1920.webp"
                 srcSet="/img/web/criancas-960.webp 960w, /img/web/criancas-1920.webp 1920w"
                 sizes="(max-width: 900px) 100vw, 50vw"
-                alt="Grupo de crianças e adolescentes da ARPA-RP reunidos na pista de atletismo"
+                alt="Grupo de crianças e adolescentes da ARPA reunidos na pista de atletismo"
                 loading="lazy"
               />
-              <Revelar de="zoom" atraso={0.5} className="selo-gratuito">
-                a partir de <strong>{idadeMinima}</strong> anos
-              </Revelar>
             </Revelar>
 
             <div className="projeto-texto">
@@ -230,18 +226,20 @@ export default async function Prototipo() {
                   <strong>Elite</strong> {t.elite_dias} · {t.elite_horario}
                 </li>
               </ul>
-              <a className="botao" href={enderecoMapa} target="_blank" rel="noopener">
+            </Revelar>
+            <Revelar de="direita" atraso={0.15} className="local-mapa-coluna">
+              <div className="local-mapa">
+                <iframe
+                  src={t.mapa_link}
+                  title="Mapa do Centro Esportivo do Eldorado"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+              <a className="botao local-botao" href={enderecoMapa} target="_blank" rel="noopener">
                 Como chegar <span aria-hidden="true">↗</span>
               </a>
-            </Revelar>
-            <Revelar de="direita" atraso={0.15} className="local-mapa">
-              <iframe
-                src={t.mapa_link}
-                title="Mapa do Centro Esportivo do Eldorado"
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
             </Revelar>
           </div>
         </section>
@@ -255,7 +253,7 @@ export default async function Prototipo() {
             <h2>
               Vem correr <span className="destaque-claro">com a gente</span>
             </h2>
-            <p>Chame no WhatsApp e venha fazer parte da ARPA-RP. As aulas são gratuitas.</p>
+            <p>Chame no WhatsApp e venha fazer parte da ARPA. As aulas são gratuitas.</p>
             <a className="botao botao-claro botao-grande" href={t.whatsapp_link} target="_blank" rel="noopener">
               Falar no WhatsApp <span aria-hidden="true">↗</span>
             </a>
@@ -269,7 +267,7 @@ export default async function Prototipo() {
           <div className="rodape-marca">
             <img src="/img/web/logo_sem_fundo-960.webp" alt="" width="52" height="52" />
             <div>
-              <strong>ARPA-RP</strong>
+              <strong>ARPA</strong>
               <span>Associação Riopretense Pró Atletismo</span>
             </div>
           </div>
