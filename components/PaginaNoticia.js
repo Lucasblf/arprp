@@ -4,7 +4,7 @@ import MenuCelular from "./MenuCelular";
 import Inscricao from "./Inscricao";
 import Rodape from "./Rodape";
 
-export default function PaginaNoticia({ etiqueta, titulo, descricao, children }) {
+export default function PaginaNoticia({ etiqueta, titulo, descricao, whatsapp, children }) {
   return (
     <>
       <Cabecalho />
@@ -25,7 +25,7 @@ export default function PaginaNoticia({ etiqueta, titulo, descricao, children })
       {/* FOTOS E TEXTO */}
       <section className="pagina-galeria">{children}</section>
 
-      <Inscricao />
+      <Inscricao whatsapp={whatsapp} />
       <Rodape />
     </>
   );

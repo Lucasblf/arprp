@@ -4,64 +4,33 @@ import MenuCelular from "@/components/MenuCelular";
 import Carrossel from "@/components/Carrossel";
 import Inscricao from "@/components/Inscricao";
 import Rodape from "@/components/Rodape";
+import {
+  buscarDestaques,
+  buscarConquistas,
+  buscarDiretoria,
+  buscarPatrocinadores,
+  buscarTextos,
+} from "@/lib/db";
 
-// Conteúdo que depois virá do banco (painel)
-const novidades = [
-  {
-    link: "/noticias/festa-do-dia-das-criancas",
-    imagem: "/img/brinquedo.webp",
-    alt: "Crianças brincando em um tobogã inflável na pista de atletismo",
-    etiqueta: "23 DE OUTUBRO",
-    titulo: "Festa do Dia das Crianças",
-    descricao: "Um dia especial para celebrar a alegria, a amizade e cada pequena grande conquista dos nossos atletas.",
-  },
-  {
-    link: "/noticias/festa-de-fim-de-ano",
-    imagem: "/img/carreta.webp",
-    alt: "Carreta iluminada chegando à festa da ARPA-RP à noite",
-    etiqueta: "COMUNIDADE ARPA-RP",
-    titulo: "Festa de fim de ano",
-    descricao: "Encerramos mais uma temporada com gratidão, integração e muita celebração junto das famílias.",
-  },
-  {
-    link: "/noticias/passos-que-viram-marcas",
-    imagem: "/img/criancas.webp",
-    alt: "Grupo de crianças e adolescentes da ARPA-RP reunidos na pista de atletismo",
-    etiqueta: "TREINOS E COMPETIÇÕES",
-    titulo: "Passos que viram marcas",
-    descricao: "Rotina, dedicação e espírito de equipe: nossos atletas seguem treinando para novos desafios.",
-  },
-];
+// A página é guardada pronta e refeita no máximo a cada 60 segundos com o que estiver no banco
+export const revalidate = 60;
 
-const diretoria = [
-  { foto: "diretoria_treinador_peter", nome: "Peter Camargo", funcao: "COORDENADOR E TREINADOR", alt: "Peter Camargo, treinador da ARPA-RP" },
-  { foto: "diretoria_diretor_cleber", nome: "Cleber", funcao: "DIRETOR", alt: "Cleber, diretor da ARPA-RP" },
-  { foto: "diretoria_diretor_edinho", nome: "Edinho", funcao: "DIRETOR", alt: "Edinho, diretor da ARPA-RP" },
-  { foto: "diretoria_filmmaker_gabriel", nome: "Gabriel", funcao: "FILMMAKER", alt: "Gabriel, filmmaker da ARPA-RP" },
-  { foto: "diretoria_filmmaker_lucas", nome: "Lucas", funcao: "FILMMAKER", alt: "Lucas, filmmaker da ARPA-RP" },
-];
-
-const apoiadores = [
-  "arcomarrp", "reativamove", "maribellotti", "capellaealine", "techmess_rp",
-  "neusa.massoterapeuta", "suco_sabor_saude", "institutogiulianofverdi", "matheuslolii", "grupomacali",
-];
-
-function GrupoApoiadores({ copia }) {
+function GrupoApoiadores({ apoiadores, copia }) {
   return (
     <div className="faixa-grupo" aria-hidden={copia ? "true" : undefined}>
-      {apoiadores.map((nome, i) => (
-        <div className="apoiador" key={i}>
-          <span className="apoiador-letra">{nome[0].toUpperCase()}</span>
-          {nome}
+      {apoiadores.map((a) => (
+        <div className="apoiador" key={a.id}>
+          <span className="apoiador-letra">{a.nome[0].toUpperCase()}</span>
+          {a.nome}
         </div>
       ))}
     </div>
   );
 }
 
-function InfoGrid({ titulo, dias, horario, idade, elite }) {
+function InfoGrid({ titulo, valor, dias, horario, idade, elite }) {
   const itens = [
-    ["Gratuito", "VALOR"],
+    [valor, "VALOR"],
     [dias, "DIAS"],
     [horario, "HORÁRIO"],
     [idade, "IDADE"],
@@ -69,9 +38,9 @@ function InfoGrid({ titulo, dias, horario, idade, elite }) {
   return (
     <div className={elite ? "info-grid info-grid-elite" : "info-grid"}>
       <span className="info-titulo">{titulo}</span>
-      {itens.map(([valor, rotulo]) => (
+      {itens.map(([v, rotulo]) => (
         <div className="info-item" key={rotulo}>
-          <span className="info-valor">{valor}</span>
+          <span className="info-valor">{v}</span>
           <span className="info-rotulo">{rotulo}</span>
         </div>
       ))}
@@ -79,7 +48,15 @@ function InfoGrid({ titulo, dias, horario, idade, elite }) {
   );
 }
 
-export default function Inicio() {
+export default async function Inicio() {
+  const [novidades, conquistas, diretoria, apoiadores, t] = await Promise.all([
+    buscarDestaques(),
+    buscarConquistas(),
+    buscarDiretoria(),
+    buscarPatrocinadores(),
+    buscarTextos(),
+  ]);
+
   return (
     <>
       <Cabecalho naInicial />
@@ -97,10 +74,7 @@ export default function Inicio() {
             <span className="destaque-claro">TRANSFORMA</span>
           </h1>
 
-          <p className="descricao">
-            Atletismo para crianças, adolescentes e atletas de alto rendimento. Uma história de
-            dedicação ao esporte que começou em 1971.
-          </p>
+          <p className="descricao">{t.inicio_descricao}</p>
         </div>
       </section>
 
@@ -120,23 +94,23 @@ export default function Inicio() {
             <h2>
               O PRIMEIRO PASSO <span className="destaque">COMEÇA AQUI</span>
             </h2>
-            <p className="texto-principal">
-              O projeto da ARPA-RP abre as portas do atletismo para crianças a partir de 5 anos e
-              adolescentes. Com aulas lúdicas, acompanhamento próximo e muita energia, cada treino
-              transforma movimento em confiança.
-            </p>
-            <p className="texto-secundario">
-              Para os adolescentes atletas de elite, os treinos acontecem às terças e quintas-feiras,
-              das 17h30 às 21h.
-            </p>
+            <p className="texto-principal">{t.projeto_texto}</p>
+            <p className="texto-secundario">{t.projeto_texto_elite}</p>
 
-            <InfoGrid titulo="CRIANÇAS" dias="Qua. e sex." horario="18:00 - 19:00" idade="A partir de 5 anos" />
+            <InfoGrid
+              titulo="CRIANÇAS"
+              valor={t.criancas_valor}
+              dias={t.criancas_dias}
+              horario={t.criancas_horario}
+              idade={t.criancas_idade}
+            />
             <InfoGrid
               elite
               titulo="ADOLESCENTES E ATLETAS DE ELITE"
-              dias="Ter. e qui."
-              horario="17:30 - 21:00"
-              idade="A partir de 14 anos"
+              valor={t.elite_valor}
+              dias={t.elite_dias}
+              horario={t.elite_horario}
+              idade={t.elite_idade}
             />
           </div>
         </div>
@@ -157,42 +131,40 @@ export default function Inicio() {
           </div>
 
           <div className="grade-novidades">
-            {novidades.map((n) => (
-              <article className="card-novidade" key={n.link}>
-                <a className="card-imagem" href={n.link}>
-                  <img src={n.imagem} alt={n.alt} loading="lazy" />
-                </a>
-                <div className="card-texto">
-                  <p className="card-etiqueta">{n.etiqueta}</p>
-                  <h3>
-                    <a href={n.link}>{n.titulo}</a>
-                  </h3>
-                  <p className="card-descricao">{n.descricao}</p>
-                  <a className="card-seta" href={n.link} aria-label={`Ver a página ${n.titulo}`}>↗</a>
-                </div>
-              </article>
-            ))}
+            {novidades.map((n) => {
+              const link = `/noticias/${n.slug}`;
+              return (
+                <article className="card-novidade" key={n.slug}>
+                  <a className="card-imagem" href={link}>
+                    <img src={n.capa_url} alt={n.capa_alt} loading="lazy" />
+                  </a>
+                  <div className="card-texto">
+                    <p className="card-etiqueta">{n.etiqueta}</p>
+                    <h3>
+                      <a href={link}>{n.titulo}</a>
+                    </h3>
+                    <p className="card-descricao">{n.descricao}</p>
+                    <a className="card-seta" href={link} aria-label={`Ver a página ${n.titulo}`}>↗</a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          {/* DESTAQUES */}
-          <h2 className="titulo-secao titulo-destaques">DESTAQUES</h2>
-          <article className="card-novidade card-destaque">
-            <div className="card-imagem">
-              <img
-                src="/img/jeovany_bronze_1500.webp"
-                alt="Jeovane da Rocha mostrando a medalha de bronze, com a camiseta da ARPA-RP"
-                loading="lazy"
-              />
-            </div>
-            <div className="card-texto">
-              <p className="card-etiqueta">12 DE OUTUBRO</p>
-              <h3>Bronze nos 1.500m!</h3>
-              <p className="card-descricao">
-                Jeovane da Rocha conquistou a medalha de bronze nos 1.500 metros masculino no dia 12
-                de outubro, nos Jogos Abertos do Interior!
-              </p>
-            </div>
-          </article>
+          {/* DESTAQUES (conquistas) */}
+          {conquistas.length > 0 && <h2 className="titulo-secao titulo-destaques">DESTAQUES</h2>}
+          {conquistas.map((q) => (
+            <article className="card-novidade card-destaque" key={q.id}>
+              <div className="card-imagem">
+                <img src={q.imagem_url} alt={q.imagem_alt} loading="lazy" />
+              </div>
+              <div className="card-texto">
+                <p className="card-etiqueta">{q.etiqueta}</p>
+                <h3>{q.titulo}</h3>
+                <p className="card-descricao">{q.descricao}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -208,8 +180,8 @@ export default function Inicio() {
             nome="diretoria"
             classe="carrossel-diretoria"
             itens={diretoria.map((p) => (
-              <article className="membro" key={p.foto}>
-                <img src={`/img/${p.foto}.webp`} alt={p.alt} loading="lazy" />
+              <article className="membro" key={p.id}>
+                <img src={p.foto_url} alt={p.foto_alt} loading="lazy" />
                 <div className="membro-texto">
                   <h3>{p.nome}</h3>
                   <p>{p.funcao}</p>
@@ -231,9 +203,9 @@ export default function Inicio() {
 
         <div className="faixa">
           <div className="faixa-trilho">
-            <GrupoApoiadores />
+            <GrupoApoiadores apoiadores={apoiadores} />
             {/* Cópia da lista: faz a faixa parecer infinita */}
-            <GrupoApoiadores copia />
+            <GrupoApoiadores apoiadores={apoiadores} copia />
           </div>
         </div>
       </section>
@@ -244,14 +216,14 @@ export default function Inicio() {
           <p className="subtitulo-secao">VENHA NOS VISITAR</p>
           <h2 className="titulo-secao">ONDE FICA</h2>
           <p className="endereco">
-            Centro Esportivo do Eldorado<br />
-            Rua Três Lagoas, 722 — esquina com Rua Nova Granada<br />
-            Bairro Eldorado · São José do Rio Preto — SP
+            {t.endereco_local}<br />
+            {t.endereco_rua}<br />
+            {t.endereco_bairro}
           </p>
           <p className="endereco">Um espaço para descobrir a força do seu movimento.</p>
           <div className="moldura-mapa">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!4v1794437292849!6m8!1m7!1sqsPSdL8BQTktlweswlVt3Q!2m2!1d-20.78606334865074!2d-49.39975207491702!3f42.84355793179989!4f-8.03021691780674!5f0.7820865974627469"
+              src={t.mapa_link}
               width="600"
               height="450"
               style={{ border: 0 }}
@@ -263,7 +235,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      <Inscricao id="inscricao" />
+      <Inscricao id="inscricao" whatsapp={t.whatsapp_link} />
       <Rodape />
     </>
   );

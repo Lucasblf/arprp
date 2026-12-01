@@ -57,7 +57,11 @@ Depois abra http://localhost:3000.
 
 | Pasta | O que tem |
 |---|---|
-| `app/` | as páginas do site (`page.js` = página inicial; `noticias/...` = páginas de notícia) |
+| `app/` | as páginas do site (`page.js` = página inicial; `noticias/[slug]` = qualquer notícia do banco) |
 | `components/` | pedaços repetidos: header, menu do celular, carrossel, inscrição, rodapé, molde da notícia |
-| `styles/` | os CSS originais (`geral.css` + um por página) |
+| `lib/db.js` | ligação com o banco e as buscas que o site usa |
+| `db/` | tabelas do banco e conteúdo inicial (`npm run banco` cria tudo) |
+| `styles/` | os CSS (`geral.css`, `index.css` e `noticia.css`) |
 | `public/img/` | as imagens |
+
+Para rodar no computador é preciso o arquivo `.env.local` com o `DATABASE_URL` (baixe com `npx vercel env pull .env.local`).

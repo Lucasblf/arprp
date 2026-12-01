@@ -9,5 +9,3 @@ export const itensMenu = [
 
 // Na página inicial o link é só "#projeto"; nas outras é "/#projeto"
 export const linkSecao = (ancora, naInicial) => (naInicial ? `#${ancora}` : `/#${ancora}`);
-
-export const WHATSAPP = "https://wa.me/5517996532933?text=Quero%20me%20inscrever";
