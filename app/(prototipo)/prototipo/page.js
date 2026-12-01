@@ -1,7 +1,7 @@
 // PROTÓTIPO DA PÁGINA INICIAL NOVA (com animações). Usa os mesmos dados do banco que o site atual.
 import Topo from "@/components/prototipo/Topo";
 import Hero from "@/components/prototipo/Hero";
-import { Revelar, Escalonar, Item, Contador } from "@/components/prototipo/Animacoes";
+import { Revelar, Escalonar, Item } from "@/components/prototipo/Animacoes";
 import CarrosselDestaques from "@/components/CarrosselDestaques";
 import { buscarDestaques, buscarConquistas, buscarDiretoria, buscarPatrocinadores, buscarTextos } from "@/lib/db";
 
@@ -57,7 +57,6 @@ export default async function Prototipo() {
     buscarPatrocinadores(),
     buscarTextos(),
   ]);
-  const anos = new Date().getFullYear() - 1971;
   const enderecoMapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${t.endereco_rua}, São José do Rio Preto - SP`
   )}`;
@@ -67,29 +66,7 @@ export default async function Prototipo() {
       <Topo whatsapp={t.whatsapp_link} />
 
       <main>
-        <Hero descricao={t.inicio_descricao} whatsapp={t.whatsapp_link} />
-
-        {/* NÚMEROS */}
-        <section className="numeros" id="numeros" aria-label="A ARPA em números">
-          <Escalonar className="numeros-caixa conteudo" intervalo={0.1}>
-            <Item className="numero">
-              <strong><Contador valor={anos} /></strong>
-              <span>anos de história</span>
-            </Item>
-            <Item className="numero">
-              <strong><Contador valor={50} prefixo="+" /></strong>
-              <span>crianças atendidas</span>
-            </Item>
-            <Item className="numero">
-              <strong><Contador valor={2} /></strong>
-              <span>turmas: iniciação e elite</span>
-            </Item>
-            <Item className="numero">
-              <strong><Contador valor={100} sufixo="%" /></strong>
-              <span>gratuito</span>
-            </Item>
-          </Escalonar>
-        </section>
+        <Hero descricao={t.inicio_descricao} />
 
         {/* PROJETO */}
         <section className="secao projeto" id="projeto">

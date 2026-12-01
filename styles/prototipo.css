@@ -411,11 +411,6 @@ a {
     margin-bottom: 38px;
 }
 
-.hero-botoes {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-}
 
 /* indicador de rolar: um "mouse" com uma bolinha descendo */
 .hero-rolar {
@@ -447,47 +442,6 @@ a {
     100% { transform: translateY(0); opacity: 0; }
 }
 
-/* NÚMEROS (caixa branca "flutuando" entre a abertura e o projeto) */
-.numeros {
-    position: relative;
-    z-index: 2;
-    margin-top: -64px;
-}
-
-.numeros-caixa {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: #ffffff;
-    border-radius: var(--raio);
-    box-shadow: var(--sombra);
-    padding: 0;
-    width: min(1144px, calc(100% - 56px)); /* sobra um respiro dos lados */
-}
-
-.numero {
-    padding: 34px 28px;
-    border-left: 1px solid #edf1f9;
-}
-
-.numero:first-child {
-    border-left: 0;
-}
-
-.numero strong {
-    display: block;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 58px;
-    font-weight: 900;
-    line-height: 1;
-    color: var(--azul);
-    font-variant-numeric: tabular-nums;
-}
-
-.numero > span {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--cinza);
-}
 
 /* PROJETO */
 .projeto-grade {
@@ -1137,17 +1091,6 @@ button:focus-visible {
         display: flex;
     }
 
-    .numeros-caixa {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .numero:nth-child(3) {
-        border-left: 0;
-    }
-
-    .numero:nth-child(n + 3) {
-        border-top: 1px solid #edf1f9;
-    }
 
     .projeto-grade,
     .local-grade {
@@ -1210,26 +1153,7 @@ button:focus-visible {
         font-size: 16px;
     }
 
-    .hero-botoes .botao {
-        width: 100%;
-        justify-content: center;
-    }
 
-    .numeros-caixa {
-        width: calc(100% - 40px);
-    }
-
-    .numero {
-        padding: 22px 18px;
-    }
-
-    .numero strong {
-        font-size: 42px;
-    }
-
-    .numero > span {
-        font-size: 12px;
-    }
 
     .turmas,
     .grade-cartoes {

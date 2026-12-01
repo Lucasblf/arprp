@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { TituloAnimado } from "./Animacoes";
 
-export default function Hero({ descricao, whatsapp }) {
+export default function Hero({ descricao }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const yFoto = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
@@ -50,24 +50,10 @@ export default function Hero({ descricao, whatsapp }) {
         >
           {descricao}
         </motion.p>
-
-        <motion.div
-          className="hero-botoes"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.15 }}
-        >
-          <a className="botao botao-claro" href={whatsapp} target="_blank" rel="noopener">
-            Quero me inscrever <span aria-hidden="true">→</span>
-          </a>
-          <a className="botao botao-vazado" href="#projeto">
-            Conheça o projeto
-          </a>
-        </motion.div>
       </motion.div>
 
       <motion.a
-        href="#numeros"
+        href="#projeto"
         className="hero-rolar"
         aria-label="Rolar para baixo"
         initial={{ opacity: 0 }}
