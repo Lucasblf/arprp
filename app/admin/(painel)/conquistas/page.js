@@ -19,8 +19,9 @@ export default async function Conquistas({ searchParams }) {
     <>
       <h1>Conquistas</h1>
       <p className="ajuda">
-        Aparecem na seção DESTAQUES da página inicial, uma embaixo da outra. Desmarque “Mostrar no site”
-        para esconder sem apagar.
+        Aparecem na seção DESTAQUES da página inicial, num carrossel que passa sozinho a cada 5
+        segundos, nesta ordem (use as setas ↑ ↓ para mudar). Com uma conquista só, ela fica parada.
+        Desmarque “Mostrar no site” para esconder sem apagar.
       </p>
       <Aviso ok={ok} />
       <Cadastro

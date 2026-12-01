@@ -2,6 +2,7 @@ import "@/styles/index.css";
 import Cabecalho from "@/components/Cabecalho";
 import MenuCelular from "@/components/MenuCelular";
 import Carrossel from "@/components/Carrossel";
+import CarrosselDestaques from "@/components/CarrosselDestaques";
 import Inscricao from "@/components/Inscricao";
 import Rodape from "@/components/Rodape";
 import {
@@ -153,18 +154,15 @@ export default async function Inicio() {
 
           {/* DESTAQUES (conquistas) */}
           {conquistas.length > 0 && <h2 className="titulo-secao titulo-destaques">DESTAQUES</h2>}
-          {conquistas.map((q) => (
-            <article className="card-novidade card-destaque" key={q.id}>
-              <div className="card-imagem">
-                <img src={q.imagem_url} alt={q.imagem_alt} loading="lazy" />
-              </div>
-              <div className="card-texto">
-                <p className="card-etiqueta">{q.etiqueta}</p>
-                <h3>{q.titulo}</h3>
-                <p className="card-descricao">{q.descricao}</p>
-              </div>
-            </article>
-          ))}
+          <CarrosselDestaques
+            itens={conquistas.map(({ titulo, etiqueta, descricao, imagem_url, imagem_alt }) => ({
+              titulo,
+              etiqueta,
+              descricao,
+              imagem_url,
+              imagem_alt,
+            }))}
+          />
         </div>
       </section>
 
