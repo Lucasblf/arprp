@@ -1,0 +1,219 @@
+"use server";
+// AÇÕES DO PAINEL: tudo o que grava no banco quando alguém clica em um botão
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import sanitizeHtml from "sanitize-html";
+import { sql } from "@/lib/db";
+import { exigirAdmin } from "@/lib/auth";
+
+// ---------- ajudantes ----------
+const texto = (fd, campo) => (fd.get(campo) ?? "").toString().trim();
+const vazioViraNull = (v) => (v === "" ? null : v);
+
+// Depois de qualquer mudança, refaz todas as páginas do site na hora
+function atualizarSite() {
+  revalidatePath("/", "layout");
+}
+
+// Transforma "Festa do Dia das Crianças" em "festa-do-dia-das-criancas"
+function criarSlug(titulo) {
+  return (
+    titulo
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "noticia"
+  );
+}
+
+const MESES = ["JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"];
+// "2026-10-23" vira "23 DE OUTUBRO"
+function etiquetaDaData(data) {
+  const [, mes, dia] = data.split("-").map(Number);
+  return `${dia} DE ${MESES[mes - 1]}`;
+}
+
+// Deixa passar só a formatação simples do editor (título, negrito, lista, link...)
+function limparHtml(html) {
+  const limpo = sanitizeHtml(html.replace(/\r\n/g, "\n"), {
+    allowedTags: ["h2", "h3", "p", "br", "ul", "ol", "li", "strong", "b", "em", "i", "a"],
+    allowedAttributes: { a: ["href", "target", "rel"], p: ["class"] },
+    allowedClasses: { p: ["texto-destaque", "creditos"] },
+    allowedSchemes: ["http", "https", "mailto"],
+    transformTags: {
+      b: "strong",
+      div: "p",
+      a: (tag, attribs) => ({ tagName: "a", attribs: { ...attribs, target: "_blank", rel: "noopener" } }),
+    },
+  }).trim();
+  return limpo.replace(/<p>(\s|<br \/>|&nbsp;)*<\/p>/g, "") || null;
+}
+
+// Tabelas que o painel pode mexer (nunca aceita nome de tabela vindo de fora sem conferir)
+const TABELAS = {
+  noticias: { volta: "/admin/noticias" },
+  fotos_noticia: { grupo: "noticia_id" },
+  destaques: { volta: "/admin/destaques" },
+  conquistas: { volta: "/admin/conquistas" },
+  diretoria: { volta: "/admin/diretoria" },
+  patrocinadores: { volta: "/admin/patrocinadores" },
+};
+
+function conferirTabela(nome) {
+  if (!TABELAS[nome]) throw new Error("Tabela não permitida");
+  return TABELAS[nome];
+}
+
+// ---------- genéricos: excluir e mudar a ordem ----------
+export async function excluir(fd) {
+  await exigirAdmin();
+  const tabela = texto(fd, "tabela");
+  conferirTabela(tabela);
+  await sql.query(`DELETE FROM ${tabela} WHERE id = $1`, [Number(texto(fd, "id"))]);
+  atualizarSite();
+  redirect(texto(fd, "volta") || TABELAS[tabela].volta + "?ok=excluido");
+}
+
+// Sobe ou desce um item uma posição e renumera a lista (1, 2, 3...)
+export async function mover(fd) {
+  await exigirAdmin();
+  const tabela = texto(fd, "tabela");
+  const { grupo } = conferirTabela(tabela);
+  const id = Number(texto(fd, "id"));
+  const direcao = texto(fd, "direcao") === "cima" ? -1 : 1;
+
+  let lista;
+  if (grupo) {
+    const [item] = await sql.query(`SELECT ${grupo} AS g FROM ${tabela} WHERE id = $1`, [id]);
+    lista = await sql.query(`SELECT id FROM ${tabela} WHERE ${grupo} = $1 ORDER BY ordem, id`, [item.g]);
+  } else {
+    lista = await sql.query(`SELECT id FROM ${tabela} ORDER BY ordem, id`);
+  }
+  const ids = lista.map((l) => l.id);
+  const i = ids.indexOf(id);
+  const j = i + direcao;
+  if (i >= 0 && j >= 0 && j < ids.length) {
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    for (const [pos, idItem] of ids.entries()) {
+      await sql.query(`UPDATE ${tabela} SET ordem = $1 WHERE id = $2`, [pos + 1, idItem]);
+    }
+  }
+  atualizarSite();
+  redirect(texto(fd, "volta") || TABELAS[tabela].volta);
+}
+
+const proximaOrdem = async (tabela, onde = "", valores = []) =>
+  (await sql.query(`SELECT coalesce(max(ordem), 0) + 1 AS n FROM ${tabela} ${onde}`, valores))[0].n;
+
+// ---------- notícias ----------
+export async function salvarNoticia(fd) {
+  await exigirAdmin();
+  const id = texto(fd, "id");
+  const titulo = texto(fd, "titulo");
+  const descricao = texto(fd, "descricao");
+  if (!titulo || !descricao) throw new Error("Preencha o título e o resumo.");
+
+  const data = vazioViraNull(texto(fd, "data"));
+  const etiqueta = texto(fd, "etiqueta") || (data ? etiquetaDaData(data) : null);
+  const conteudo = limparHtml(texto(fd, "conteudo"));
+  const capaUrl = vazioViraNull(texto(fd, "capa_url"));
+  const capaAlt = vazioViraNull(texto(fd, "capa_alt"));
+  const publicada = fd.get("publicada") === "on";
+
+  if (id) {
+    await sql`
+      UPDATE noticias SET titulo = ${titulo}, etiqueta = ${etiqueta}, data = ${data}, descricao = ${descricao},
+        conteudo = ${conteudo}, capa_url = ${capaUrl}, capa_alt = ${capaAlt}, publicada = ${publicada},
+        atualizada_em = now()
+      WHERE id = ${Number(id)}`;
+    atualizarSite();
+    redirect(`/admin/noticias/${id}?ok=salvo`);
+  }
+
+  // Notícia nova: cria um endereço único a partir do título
+  const base = criarSlug(titulo);
+  let slug = base;
+  for (let n = 2; (await sql`SELECT 1 FROM noticias WHERE slug = ${slug}`).length; n++) slug = `${base}-${n}`;
+  const [nova] = await sql`
+    INSERT INTO noticias (slug, titulo, etiqueta, data, descricao, conteudo, capa_url, capa_alt, publicada)
+    VALUES (${slug}, ${titulo}, ${etiqueta}, ${data}, ${descricao}, ${conteudo}, ${capaUrl}, ${capaAlt}, ${publicada})
+    RETURNING id`;
+  atualizarSite();
+  redirect(`/admin/noticias/${nova.id}?ok=criada`);
+}
+
+export async function adicionarFoto(fd) {
+  await exigirAdmin();
+  const noticiaId = Number(texto(fd, "noticia_id"));
+  const url = texto(fd, "url");
+  if (!url) throw new Error("Informe o endereço da foto.");
+  const ordem = await proximaOrdem("fotos_noticia", "WHERE noticia_id = $1", [noticiaId]);
+  await sql`INSERT INTO fotos_noticia (noticia_id, url, alt, ordem) VALUES (${noticiaId}, ${url}, ${texto(fd, "alt")}, ${ordem})`;
+  atualizarSite();
+  redirect(`/admin/noticias/${noticiaId}?ok=foto#fotos`);
+}
+
+export async function salvarFoto(fd) {
+  await exigirAdmin();
+  const noticiaId = texto(fd, "noticia_id");
+  await sql`UPDATE fotos_noticia SET url = ${texto(fd, "url")}, alt = ${texto(fd, "alt")} WHERE id = ${Number(texto(fd, "id"))}`;
+  atualizarSite();
+  redirect(`/admin/noticias/${noticiaId}?ok=foto#fotos`);
+}
+
+// ---------- destaques (notícias na página inicial) ----------
+export async function adicionarDestaque(fd) {
+  await exigirAdmin();
+  const noticiaId = Number(texto(fd, "noticia_id"));
+  const ordem = await proximaOrdem("destaques");
+  await sql`INSERT INTO destaques (noticia_id, ordem) VALUES (${noticiaId}, ${ordem}) ON CONFLICT (noticia_id) DO NOTHING`;
+  atualizarSite();
+  redirect("/admin/destaques?ok=salvo");
+}
+
+// ---------- conquistas, diretoria e patrocinadores (formulário simples) ----------
+const CADASTROS = {
+  conquistas: ["titulo", "etiqueta", "descricao", "imagem_url", "imagem_alt"],
+  diretoria: ["nome", "funcao", "foto_url", "foto_alt"],
+  patrocinadores: ["nome", "link", "logo_url"],
+};
+const OBRIGATORIOS = { conquistas: ["titulo", "descricao"], diretoria: ["nome", "funcao"], patrocinadores: ["nome"] };
+
+export async function salvarCadastro(fd) {
+  await exigirAdmin();
+  const tabela = texto(fd, "tabela");
+  if (!CADASTROS[tabela]) throw new Error("Tabela não permitida");
+  const campos = [...CADASTROS[tabela]];
+  for (const c of OBRIGATORIOS[tabela]) if (!texto(fd, c)) throw new Error(`Preencha o campo ${c}.`);
+
+  const valores = campos.map((c) => vazioViraNull(texto(fd, c)));
+  if (tabela === "conquistas") {
+    campos.push("ativa");
+    valores.push(fd.get("ativa") === "on");
+  }
+  const id = texto(fd, "id");
+
+  if (id) {
+    const sets = campos.map((c, i) => `${c} = $${i + 1}`).join(", ");
+    await sql.query(`UPDATE ${tabela} SET ${sets} WHERE id = $${campos.length + 1}`, [...valores, Number(id)]);
+  } else {
+    const ordem = await proximaOrdem(tabela);
+    const cols = [...campos, "ordem"];
+    const marcas = cols.map((_, i) => `$${i + 1}`).join(", ");
+    await sql.query(`INSERT INTO ${tabela} (${cols.join(", ")}) VALUES (${marcas})`, [...valores, ordem]);
+  }
+  atualizarSite();
+  redirect(`/admin/${tabela}?ok=salvo`);
+}
+
+// ---------- textos fixos ----------
+export async function salvarTextos(fd) {
+  await exigirAdmin();
+  const chaves = await sql`SELECT chave FROM textos`;
+  for (const { chave } of chaves) {
+    if (fd.has(chave)) await sql`UPDATE textos SET valor = ${texto(fd, chave)} WHERE chave = ${chave}`;
+  }
+  atualizarSite();
+  redirect("/admin/textos?ok=salvo");
+}

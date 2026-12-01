@@ -51,14 +51,18 @@ npm install
 npm run dev
 ```
 
-Depois abra http://localhost:3000.
+Depois abra http://localhost:3000 (site) ou http://localhost:3000/admin (painel).
+
+> Enquanto o login não fica pronto, o painel só abre no computador; no site publicado, `/admin` responde “página não encontrada”.
 
 ## Onde fica cada coisa
 
 | Pasta | O que tem |
 |---|---|
-| `app/` | as páginas do site (`page.js` = página inicial; `noticias/[slug]` = qualquer notícia do banco) |
-| `components/` | pedaços repetidos: header, menu do celular, carrossel, inscrição, rodapé, molde da notícia |
+| `app/(site)/` | as páginas do site (`page.js` = página inicial; `noticias/[slug]` = qualquer notícia do banco) |
+| `app/admin/` | o painel administrativo (`acoes.js` = o que grava no banco) |
+| `components/` | pedaços repetidos do site; `components/admin/` = peças do painel |
+| `proxy.js` e `lib/auth.js` | a trava do painel |
 | `lib/db.js` | ligação com o banco e as buscas que o site usa |
 | `db/` | tabelas do banco e conteúdo inicial (`npm run banco` cria tudo) |
 | `styles/` | os CSS (`geral.css`, `index.css` e `noticia.css`) |

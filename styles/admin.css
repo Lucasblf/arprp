@@ -1,0 +1,500 @@
+/* PAINEL ADMINISTRATIVO (separado do CSS do site) */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #eaf0fb;
+    color: #242c4a;
+    font-size: 15px;
+}
+
+a {
+    color: #1a3ad6;
+}
+
+/* ESQUELETO: menu à esquerda, conteúdo à direita */
+.painel {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+.painel-menu {
+    background: #081a5e;
+    color: #ffffff;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.painel-marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.painel-marca img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.painel-marca small {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #bdd0ff;
+}
+
+.painel-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.painel-menu nav a,
+.painel-ver-site {
+    color: #d1deff;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.painel-menu nav a:hover,
+.painel-ver-site:hover {
+    background: #1a3ad6;
+    color: #ffffff;
+}
+
+.painel-ver-site {
+    margin-top: auto;
+    border: 1px solid #2a4396;
+    text-align: center;
+}
+
+.painel-conteudo {
+    padding: 40px 48px 80px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+/* TÍTULOS */
+.painel-conteudo h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #081a5e;
+    line-height: 1;
+}
+
+.painel-conteudo h2 {
+    font-size: 18px;
+    color: #081a5e;
+    margin: 32px 0 12px;
+}
+
+.ajuda {
+    color: #555f79;
+    margin: 8px 0 24px;
+    line-height: 1.6;
+    max-width: 640px;
+}
+
+.topo-pagina {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* CARTÕES BRANCOS */
+.cartao {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 12px rgba(6, 28, 92, 0.06);
+    margin-bottom: 16px;
+}
+
+.grade-inicio {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.atalho {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 2px solid transparent;
+}
+
+.atalho:hover {
+    border-color: #1a3ad6;
+}
+
+.atalho strong {
+    display: block;
+    color: #081a5e;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.atalho span {
+    color: #555f79;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.atalho .numero {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: #1a3ad6;
+}
+
+/* LISTAS */
+.linha {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.linha-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.linha-info strong {
+    color: #081a5e;
+}
+
+.linha-info small {
+    display: block;
+    color: #555f79;
+    margin-top: 2px;
+}
+
+.miniatura {
+    width: 96px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eaf0fb;
+    flex-shrink: 0;
+}
+
+.etiqueta-estado {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #fde8e8;
+    color: #b42318;
+}
+
+.numero-ordem {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    color: #1a3ad6;
+    width: 36px;
+}
+
+/* "Editar" que abre e fecha o formulário do item */
+.editar-resumo {
+    cursor: pointer;
+    font-weight: 600;
+    color: #1a3ad6;
+    margin-top: 12px;
+    width: fit-content;
+}
+
+details[open] .editar-resumo {
+    margin-bottom: 16px;
+}
+
+/* FORMULÁRIOS */
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-inteiro {
+    grid-column: 1 / -1;
+}
+
+.campo label,
+.campo .rotulo {
+    font-weight: 600;
+    font-size: 14px;
+    color: #081a5e;
+}
+
+.campo small {
+    color: #555f79;
+    font-size: 13px;
+}
+
+.campo input[type="text"],
+.campo input[type="url"],
+.campo input[type="date"],
+.campo textarea,
+.campo select {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #c5d2ee;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #242c4a;
+    width: 100%;
+}
+
+.campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus,
+.editor-caixa:focus {
+    outline: 2px solid #1a3ad6;
+    outline-offset: 1px;
+}
+
+.marcar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #081a5e;
+}
+
+.marcar input {
+    width: 18px;
+    height: 18px;
+}
+
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* BOTÕES */
+.botao {
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 18px;
+    cursor: pointer;
+    background: #1a3ad6;
+    color: #ffffff;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.botao:hover {
+    background: #112d8a;
+}
+
+.botao-claro {
+    background: #eaf0fb;
+    color: #081a5e;
+}
+
+.botao-claro:hover {
+    background: #d6e1f7;
+}
+
+.botao-perigo {
+    background: #ffffff;
+    color: #b42318;
+    border: 1px solid #f1b5b0;
+}
+
+.botao-perigo:hover {
+    background: #fde8e8;
+}
+
+.ordem {
+    display: flex;
+    gap: 4px;
+}
+
+.botao-icone {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #c5d2ee;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #081a5e;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.botao-icone:hover:not(:disabled) {
+    background: #eaf0fb;
+}
+
+.botao-icone:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* AVISO DE "SALVO" */
+.aviso {
+    background: #e3f6e8;
+    color: #146c2e;
+    border: 1px solid #a8e0b8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-weight: 600;
+    margin: 16px 0;
+}
+
+/* EDITOR DE TEXTO */
+.editor {
+    border: 1px solid #c5d2ee;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.editor-barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+    background: #f4f7fd;
+    border-bottom: 1px solid #c5d2ee;
+}
+
+.editor-barra button {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border: 1px solid #c5d2ee;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #081a5e;
+    cursor: pointer;
+}
+
+.editor-barra button:hover {
+    background: #eaf0fb;
+}
+
+.editor-caixa {
+    min-height: 260px;
+    padding: 16px 20px;
+}
+
+/* Dentro do editor o texto aparece parecido com o site */
+.pagina-texto p,
+.pagina-texto li {
+    line-height: 1.7;
+    color: #555f79;
+    margin-bottom: 12px;
+}
+
+.pagina-texto h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #081a5e;
+    margin: 0 0 12px;
+}
+
+.pagina-texto h3 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #1a3ad6;
+    margin: 20px 0 8px;
+}
+
+.pagina-texto ul {
+    padding-left: 22px;
+    margin-bottom: 12px;
+}
+
+.pagina-texto strong {
+    color: #081a5e;
+}
+
+.pagina-texto a {
+    color: #1a3ad6;
+    font-weight: 600;
+}
+
+.pagina-texto .texto-destaque {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #081a5e;
+}
+
+/* RESPONSIVO: no celular o menu vai para cima */
+@media (max-width: 800px) {
+    .painel {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-menu {
+        position: static;
+        height: auto;
+    }
+
+    .painel-menu nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .painel-conteudo {
+        padding: 24px 16px 60px;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .linha {
+        flex-wrap: wrap;
+    }
+}

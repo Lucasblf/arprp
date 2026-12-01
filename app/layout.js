@@ -1,6 +1,4 @@
-// CONFIGURAÇÕES BÁSICAS (vale para todas as páginas)
-import "@/styles/geral.css";
-
+// CONFIGURAÇÕES BÁSICAS (vale para o site e para o painel)
 export const metadata = {
   title: "ARPA-RP | Associação Riopretense Pró Atletismo",
   description:
