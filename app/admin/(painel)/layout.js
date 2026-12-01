@@ -12,6 +12,7 @@ const menu = [
   ["/admin/diretoria", "Diretoria e equipe"],
   ["/admin/patrocinadores", "Patrocinadores"],
   ["/admin/textos", "Textos e horários"],
+  ["/admin/backups", "Backups"],
   ["/admin/usuarios", "Usuários e senha"],
 ];
 

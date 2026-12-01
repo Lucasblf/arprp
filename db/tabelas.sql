@@ -90,6 +90,16 @@ CREATE TABLE IF NOT EXISTS usuarios (
   criado_em  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- BACKUPS: uma "foto" de todo o conteúdo do site (sem usuários e senhas), para poder voltar atrás
+CREATE TABLE IF NOT EXISTS backups (
+  id         SERIAL PRIMARY KEY,
+  criado_em  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  tipo       TEXT NOT NULL,                    -- automatico, manual ou antes-de-voltar
+  criado_por TEXT,
+  dados      JSONB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS backups_data_idx ON backups (criado_em DESC);
+
 -- Proteção contra quem tenta adivinhar a senha: conta os erros e bloqueia por um tempo
 ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS falhas INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS bloqueado_ate TIMESTAMPTZ;

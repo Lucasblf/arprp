@@ -4,6 +4,8 @@ const MENSAGENS = {
   criada: "Notícia criada! Agora você pode adicionar as fotos logo abaixo.",
   excluido: "Excluído.",
   foto: "Fotos atualizadas.",
+  backup: "Backup feito! Ele já aparece no topo da lista.",
+  voltou: "Pronto, o site voltou a ser como era no backup. (O jeito de antes foi guardado no backup “Antes de voltar”, caso queira desfazer.)",
 };
 
 export default function Aviso({ ok }) {

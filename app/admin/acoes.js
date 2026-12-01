@@ -6,6 +6,7 @@ import sanitizeHtml from "sanitize-html";
 import bcrypt from "bcryptjs";
 import { sql } from "@/lib/db";
 import { exigirAdmin } from "@/lib/auth";
+import { criarBackup, voltarBackup } from "@/lib/backup";
 
 // ---------- ajudantes ----------
 const texto = (fd, campo) => (fd.get(campo) ?? "").toString().trim();
@@ -255,6 +256,24 @@ export async function excluirUsuario(fd) {
   if (id === eu.id) throw new Error("Você não pode apagar o seu próprio usuário.");
   await sql`DELETE FROM usuarios WHERE id = ${id}`;
   redirect("/admin/usuarios?ok=excluido");
+}
+
+// ---------- backups ----------
+export async function fazerBackup() {
+  const eu = await exigirAdmin();
+  await criarBackup("manual", eu.nome);
+  redirect("/admin/backups?ok=backup");
+}
+
+export async function usarBackup(fd) {
+  const eu = await exigirAdmin();
+  const id = Number(texto(fd, "id"));
+  const parte = texto(fd, "parte") || "tudo";
+  // Antes de voltar, guarda como está agora (assim dá para desfazer a volta)
+  await criarBackup("antes-de-voltar", eu.nome);
+  await voltarBackup(id, parte);
+  atualizarSite();
+  redirect("/admin/backups?ok=voltou");
 }
 
 // ---------- textos fixos ----------

@@ -559,6 +559,45 @@ details[open] .editar-resumo {
     background: #eaf0fb;
 }
 
+/* BACKUPS */
+.etiqueta-recente {
+    background: #e3f6e8;
+    color: #146c2e;
+}
+
+.sem-mudancas {
+    color: #146c2e;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.lista-mudancas {
+    margin: 0 0 8px 20px;
+    color: #555f79;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.lista-mudancas strong {
+    color: #081a5e;
+}
+
+.usar-backup {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #eaeef5;
+}
+
+.usar-backup .campo {
+    flex: 1;
+    min-width: 240px;
+}
+
 /* TELA DE LOGIN */
 .login {
     min-height: 100vh;
