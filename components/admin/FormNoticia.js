@@ -1,6 +1,7 @@
 // FORMULÁRIO DA NOTÍCIA (o mesmo para criar e para editar)
 import { salvarNoticia } from "@/app/admin/acoes";
 import Editor from "./Editor";
+import CampoFoto from "./CampoFoto";
 
 // O banco devolve a data como objeto; o campo de data quer "2026-10-23"
 const paraCampo = (data) => (data ? new Date(data).toISOString().slice(0, 10) : "");
@@ -31,11 +32,13 @@ export default function FormNoticia({ noticia = {} }) {
           <small>Uma ou duas frases. Aparece no cartão da página inicial e no topo da notícia.</small>
         </div>
 
-        <div className="campo">
-          <label htmlFor="capa_url">Foto do cartão (endereço)</label>
-          <input id="capa_url" name="capa_url" type="text" defaultValue={noticia.capa_url} placeholder="/img/brinquedo.webp" />
-          <small>Foto que aparece no cartão da página inicial.</small>
-        </div>
+        <CampoFoto
+          nome="capa_url"
+          rotulo="Foto do cartão"
+          inicial={noticia.capa_url}
+          pasta="capas"
+          ajuda="Aparece no cartão da página inicial. Foto deitada (horizontal) fica melhor."
+        />
         <div className="campo">
           <label htmlFor="capa_alt">Descrição da foto do cartão</label>
           <input id="capa_alt" name="capa_alt" type="text" defaultValue={noticia.capa_alt} />

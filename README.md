@@ -22,7 +22,7 @@ A partir dessa base, o desenvolvimento continua com **Lucas Bandeira Lima Ferrei
 - **Textos do site:** alterar horários, endereço e outras informações.
 
 **Imagens enviadas pelo próprio cliente**
-- Upload direto pelo painel, com armazenamento em nuvem e otimização automática.
+- Upload direto pelo painel (a foto é diminuída e convertida para .webp automaticamente) e guardada no Vercel Blob.
 
 **Banco de dados**
 - Todo o conteúdo fica salvo em banco de dados, e o site busca as informações de lá.
@@ -36,13 +36,13 @@ A partir dessa base, o desenvolvimento continua com **Lucas Bandeira Lima Ferrei
 |---|---|
 | Site e painel | HTML, CSS, JavaScript e Next.js |
 | Banco de dados | PostgreSQL (Neon) |
-| Imagens | Cloudinary |
+| Imagens | Vercel Blob |
 | Hospedagem | Vercel |
 | Versionamento | Git e GitHub |
 
 ## Status
 
-🚧 Em desenvolvimento. O site já roda em Next.js com o mesmo visual do site original; banco de dados e painel vêm a seguir.
+🚧 Em desenvolvimento. O site roda em Next.js com o mesmo visual do original, lendo tudo do banco; o painel já funciona no computador, com envio de fotos. Falta o login para liberar o painel na internet.
 
 ## Como rodar no computador
 

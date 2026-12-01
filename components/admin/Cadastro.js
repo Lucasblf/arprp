@@ -3,12 +3,16 @@
 import { salvarCadastro } from "@/app/admin/acoes";
 import BotoesOrdem from "./BotoesOrdem";
 import BotaoExcluir from "./BotaoExcluir";
+import CampoFoto from "./CampoFoto";
 
 function Campos({ campos, item = {}, prefixo }) {
   return (
     <div className="campos">
       {campos.map((c) => {
         const id = `${prefixo}-${c.nome}`;
+        if (c.tipo === "foto") {
+          return <CampoFoto key={c.nome} nome={c.nome} rotulo={c.rotulo} inicial={item[c.nome]} pasta={c.pasta} ajuda={c.ajuda} />;
+        }
         if (c.tipo === "marcar") {
           return (
             <label key={c.nome} className="marcar campo-inteiro">
@@ -76,7 +80,8 @@ export default function Cadastro({ tabela, itens, campos, imagem, titulo, nomeIt
       <h2>Adicionar {nomeItem}</h2>
       <form action={salvarCadastro} className="cartao">
         <input type="hidden" name="tabela" value={tabela} />
-        <Campos campos={campos} prefixo="novo" />
+        {/* key muda depois de adicionar: limpa o formulário (inclusive a foto escolhida) */}
+        <Campos key={itens.length} campos={campos} prefixo="novo" />
         <div className="acoes">
           <button className="botao">+ Adicionar</button>
         </div>

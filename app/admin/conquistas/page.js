@@ -7,7 +7,7 @@ const campos = [
   { nome: "titulo", rotulo: "Título", obrigatorio: true, exemplo: "Bronze nos 1.500m!" },
   { nome: "etiqueta", rotulo: "Etiqueta", exemplo: "12 DE OUTUBRO", ajuda: "Texto pequeno acima do título." },
   { nome: "descricao", rotulo: "Texto", obrigatorio: true, tipo: "texto-longo", inteiro: true },
-  { nome: "imagem_url", rotulo: "Foto (endereço)", exemplo: "/img/jeovany_bronze_1500.webp" },
+  { nome: "imagem_url", rotulo: "Foto", tipo: "foto", pasta: "conquistas", ajuda: "Foto em pé (vertical) fica melhor." },
   { nome: "imagem_alt", rotulo: "Descrição da foto" },
   { nome: "ativa", rotulo: "Mostrar no site", tipo: "marcar" },
 ];

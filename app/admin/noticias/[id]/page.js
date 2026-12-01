@@ -1,8 +1,9 @@
 // EDITAR NOTÍCIA + FOTOS
 import { notFound } from "next/navigation";
 import { sql } from "@/lib/db";
-import { adicionarFoto, salvarFoto } from "@/app/admin/acoes";
+import { salvarFoto } from "@/app/admin/acoes";
 import FormNoticia from "@/components/admin/FormNoticia";
+import EnviarFotos from "@/components/admin/EnviarFotos";
 import BotoesOrdem from "@/components/admin/BotoesOrdem";
 import BotaoExcluir from "@/components/admin/BotaoExcluir";
 import Aviso from "@/components/admin/Aviso";
@@ -33,49 +34,28 @@ export default async function EditarNoticia({ params, searchParams }) {
       <h2 id="fotos">Fotos da página ({fotos.length})</h2>
       <p className="ajuda">
         Com 2 fotos ou mais, a página mostra um carrossel com setas. Com 1 foto, mostra a foto sozinha.
-        Use as setas ↑ ↓ para mudar a ordem.
+        Use as setas ↑ ↓ para mudar a ordem. Escreva em cada foto o que aparece nela (ajuda quem não
+        enxerga e o Google).
       </p>
 
       {fotos.map((f, i) => (
         <div className="cartao linha" key={f.id}>
           <img className="miniatura" src={f.url} alt="" />
-          <form action={salvarFoto} className="linha-info campos">
+          <form action={salvarFoto} className="linha-info linha">
             <input type="hidden" name="id" value={f.id} />
             <input type="hidden" name="noticia_id" value={noticia.id} />
-            <div className="campo">
-              <label htmlFor={`url-${f.id}`}>Endereço da foto</label>
-              <input id={`url-${f.id}`} name="url" type="text" required defaultValue={f.url} />
-            </div>
-            <div className="campo">
-              <label htmlFor={`alt-${f.id}`}>Descrição</label>
+            <div className="campo linha-info">
+              <label htmlFor={`alt-${f.id}`}>{i + 1}ª foto: o que aparece nela?</label>
               <input id={`alt-${f.id}`} name="alt" type="text" defaultValue={f.alt} />
             </div>
-            <div>
-              <button className="botao botao-claro">Salvar foto</button>
-            </div>
+            <button className="botao botao-claro">Salvar</button>
           </form>
           <BotoesOrdem tabela="fotos_noticia" id={f.id} volta={volta} primeiro={i === 0} ultimo={i === fotos.length - 1} />
           <BotaoExcluir tabela="fotos_noticia" id={f.id} volta={volta} pergunta="Tirar esta foto da notícia?" texto="Tirar" />
         </div>
       ))}
 
-      <form action={adicionarFoto} className="cartao">
-        <input type="hidden" name="noticia_id" value={noticia.id} />
-        <div className="campos">
-          <div className="campo">
-            <label htmlFor="nova-url">Nova foto (endereço) *</label>
-            <input id="nova-url" name="url" type="text" required placeholder="/img/nome-da-foto.webp" />
-            <small>No passo das fotos, aqui vai virar um botão “Enviar foto”.</small>
-          </div>
-          <div className="campo">
-            <label htmlFor="nova-alt">Descrição da foto</label>
-            <input id="nova-alt" name="alt" type="text" />
-          </div>
-        </div>
-        <div className="acoes">
-          <button className="botao">+ Adicionar foto</button>
-        </div>
-      </form>
+      <EnviarFotos noticiaId={noticia.id} descricaoPadrao={`Foto da notícia: ${noticia.titulo}`} />
 
       {/* EXCLUIR */}
       <h2>Apagar notícia</h2>

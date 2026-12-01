@@ -143,21 +143,22 @@ export async function salvarNoticia(fd) {
   redirect(`/admin/noticias/${nova.id}?ok=criada`);
 }
 
-export async function adicionarFoto(fd) {
+// Fotos enviadas pelo botão "Escolher fotos" (já estão no Vercel Blob; aqui só anota no banco)
+export async function adicionarFotos(noticiaId, urls, alt = "") {
   await exigirAdmin();
-  const noticiaId = Number(texto(fd, "noticia_id"));
-  const url = texto(fd, "url");
-  if (!url) throw new Error("Informe o endereço da foto.");
-  const ordem = await proximaOrdem("fotos_noticia", "WHERE noticia_id = $1", [noticiaId]);
-  await sql`INSERT INTO fotos_noticia (noticia_id, url, alt, ordem) VALUES (${noticiaId}, ${url}, ${texto(fd, "alt")}, ${ordem})`;
+  const id = Number(noticiaId);
+  let ordem = await proximaOrdem("fotos_noticia", "WHERE noticia_id = $1", [id]);
+  for (const url of urls) {
+    if (typeof url !== "string" || !url.startsWith("https://")) continue;
+    await sql`INSERT INTO fotos_noticia (noticia_id, url, alt, ordem) VALUES (${id}, ${url}, ${alt}, ${ordem++})`;
+  }
   atualizarSite();
-  redirect(`/admin/noticias/${noticiaId}?ok=foto#fotos`);
 }
 
 export async function salvarFoto(fd) {
   await exigirAdmin();
   const noticiaId = texto(fd, "noticia_id");
-  await sql`UPDATE fotos_noticia SET url = ${texto(fd, "url")}, alt = ${texto(fd, "alt")} WHERE id = ${Number(texto(fd, "id"))}`;
+  await sql`UPDATE fotos_noticia SET alt = ${texto(fd, "alt")} WHERE id = ${Number(texto(fd, "id"))}`;
   atualizarSite();
   redirect(`/admin/noticias/${noticiaId}?ok=foto#fotos`);
 }

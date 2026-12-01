@@ -373,6 +373,57 @@ details[open] .editar-resumo {
     cursor: default;
 }
 
+.botao:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.botao-link {
+    font: inherit;
+    font-size: 13px;
+    background: none;
+    border: 0;
+    color: #b42318;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* CAMPO DE FOTO (miniatura + botão) */
+.campo-foto {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.campo-foto-botoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.miniatura-vazia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #8a94ad;
+    border: 1px dashed #c5d2ee;
+}
+
+.estado {
+    color: #1a3ad6 !important;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.erro {
+    color: #b42318 !important;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
 /* AVISO DE "SALVO" */
 .aviso {
     background: #e3f6e8;

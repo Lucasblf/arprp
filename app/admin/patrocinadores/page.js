@@ -6,7 +6,7 @@ import Aviso from "@/components/admin/Aviso";
 const campos = [
   { nome: "nome", rotulo: "Nome", obrigatorio: true, exemplo: "grupomacali", ajuda: "Do jeito que deve aparecer na faixa." },
   { nome: "link", rotulo: "Link (opcional)", exemplo: "https://www.instagram.com/grupomacali/", ajuda: "Guardado para uso futuro." },
-  { nome: "logo_url", rotulo: "Logo (opcional)", ajuda: "Guardado para uso futuro; hoje a faixa mostra a primeira letra." },
+  { nome: "logo_url", rotulo: "Logo (opcional)", tipo: "foto", pasta: "patrocinadores", ajuda: "Guardado para uso futuro; hoje a faixa mostra a primeira letra." },
 ];
 
 export default async function Patrocinadores({ searchParams }) {
