@@ -42,7 +42,7 @@ A partir dessa base, o desenvolvimento continua com **Lucas Bandeira Lima Ferrei
 
 ## Status
 
-🚧 Em desenvolvimento. O site roda em Next.js com o mesmo visual do original, lendo tudo do banco; o painel já funciona no computador, com envio de fotos. Falta o login para liberar o painel na internet.
+🚧 Em desenvolvimento. O site roda em Next.js com o mesmo visual do original, lendo tudo do banco; o painel funciona pela internet, com login, envio de fotos e atualização na hora.
 
 ## Como rodar no computador
 
@@ -53,7 +53,7 @@ npm run dev
 
 Depois abra http://localhost:3000 (site) ou http://localhost:3000/admin (painel).
 
-> Enquanto o login não fica pronto, o painel só abre no computador; no site publicado, `/admin` responde “página não encontrada”.
+> O painel pede e-mail e senha. Para criar o primeiro usuário: `npm run criar-usuario` (a senha não aparece enquanto você digita). Os outros podem ser criados pelo próprio painel, em “Usuários e senha”.
 
 ## Onde fica cada coisa
 
@@ -62,7 +62,7 @@ Depois abra http://localhost:3000 (site) ou http://localhost:3000/admin (painel)
 | `app/(site)/` | as páginas do site (`page.js` = página inicial; `noticias/[slug]` = qualquer notícia do banco) |
 | `app/admin/` | o painel administrativo (`acoes.js` = o que grava no banco) |
 | `components/` | pedaços repetidos do site; `components/admin/` = peças do painel |
-| `proxy.js` e `lib/auth.js` | a trava do painel |
+| `proxy.js`, `lib/auth.js` e `lib/sessao.js` | o login do painel |
 | `lib/db.js` | ligação com o banco e as buscas que o site usa |
 | `db/` | tabelas do banco e conteúdo inicial (`npm run banco` cria tudo) |
 | `styles/` | os CSS (`geral.css`, `index.css` e `noticia.css`) |

@@ -89,3 +89,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
   senha_hash TEXT NOT NULL,
   criado_em  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Proteção contra quem tenta adivinhar a senha: conta os erros e bloqueia por um tempo
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS falhas INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS bloqueado_ate TIMESTAMPTZ;
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS ultimo_acesso TIMESTAMPTZ;

@@ -3,7 +3,7 @@
 // (assim fotos grandes de celular não passam pelo servidor).
 import { handleUpload } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
-import { painelLiberado } from "@/lib/auth";
+import { usuarioAtual } from "@/lib/auth";
 
 export async function POST(request) {
   const body = await request.json();
@@ -12,8 +12,8 @@ export async function POST(request) {
       body,
       request,
       onBeforeGenerateToken: async () => {
-        // Mesma trava do painel: sem permissão, ninguém envia nada
-        if (!painelLiberado()) throw new Error("Sem permissão");
+        // Só quem fez login no painel pode enviar
+        if (!(await usuarioAtual())) throw new Error("Faça login no painel.");
         return {
           allowedContentTypes: ["image/webp", "image/jpeg", "image/png"],
           maximumSizeInBytes: 10 * 1024 * 1024, // 10 MB

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import sanitizeHtml from "sanitize-html";
+import bcrypt from "bcryptjs";
 import { sql } from "@/lib/db";
 import { exigirAdmin } from "@/lib/auth";
 
@@ -206,6 +207,54 @@ export async function salvarCadastro(fd) {
   }
   atualizarSite();
   redirect(`/admin/${tabela}?ok=salvo`);
+}
+
+// ---------- usuários do painel ----------
+const SENHA_MINIMA = 8;
+const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function conferirSenha(senha, repetir) {
+  if (senha.length < SENHA_MINIMA) return `A senha precisa ter pelo menos ${SENHA_MINIMA} caracteres.`;
+  if (senha !== repetir) return "As duas senhas não são iguais.";
+  return null;
+}
+
+export async function criarUsuario(estadoAnterior, fd) {
+  await exigirAdmin();
+  const nome = texto(fd, "nome");
+  const email = texto(fd, "email").toLowerCase();
+  const senha = (fd.get("senha") ?? "").toString();
+  const volta = (erro) => ({ erro, nome, email }); // devolve o que foi digitado
+  if (!nome) return volta("Preencha o nome.");
+  if (!EMAIL_VALIDO.test(email)) return volta("E-mail inválido.");
+  const problema = conferirSenha(senha, (fd.get("repetir") ?? "").toString());
+  if (problema) return volta(problema);
+  if ((await sql`SELECT 1 FROM usuarios WHERE email = ${email}`).length) return volta("Já existe um usuário com esse e-mail.");
+
+  const hash = await bcrypt.hash(senha, 12);
+  await sql`INSERT INTO usuarios (nome, email, senha_hash) VALUES (${nome}, ${email}, ${hash})`;
+  revalidatePath("/admin/usuarios");
+  return { ok: `Usuário ${nome} criado. Ele já pode entrar com esse e-mail e senha.` };
+}
+
+export async function trocarMinhaSenha(estadoAnterior, fd) {
+  const eu = await exigirAdmin();
+  const atual = (fd.get("atual") ?? "").toString();
+  const nova = (fd.get("nova") ?? "").toString();
+  const [linha] = await sql`SELECT senha_hash FROM usuarios WHERE id = ${eu.id}`;
+  if (!(await bcrypt.compare(atual, linha.senha_hash))) return { erro: "A senha atual está errada." };
+  const problema = conferirSenha(nova, (fd.get("repetir") ?? "").toString());
+  if (problema) return { erro: problema };
+  await sql`UPDATE usuarios SET senha_hash = ${await bcrypt.hash(nova, 12)} WHERE id = ${eu.id}`;
+  return { ok: "Senha trocada! Use a nova senha da próxima vez que entrar." };
+}
+
+export async function excluirUsuario(fd) {
+  const eu = await exigirAdmin();
+  const id = Number(texto(fd, "id"));
+  if (id === eu.id) throw new Error("Você não pode apagar o seu próprio usuário.");
+  await sql`DELETE FROM usuarios WHERE id = ${id}`;
+  redirect("/admin/usuarios?ok=excluido");
 }
 
 // ---------- textos fixos ----------
