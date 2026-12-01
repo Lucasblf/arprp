@@ -1,4 +1,4 @@
-/* SITE NOVO (PROTÓTIPO) — mesma identidade da ARPA, com mais movimento */
+/* SITE DA ARPA — identidade da ARPA (azul, Barlow Condensed + Inter) com animações */
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap');
 
 /* CONFIGURAÇÕES BÁSICAS */
@@ -1056,6 +1056,278 @@ a {
     color: #ffffff;
 }
 
+/* PÁGINA DE NOTÍCIA */
+.noticia-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 170px 0 100px;
+    background: radial-gradient(circle at 85% 30%, #12308f 0%, var(--marinho) 50%, var(--marinho-escuro) 100%);
+    color: #ffffff;
+}
+
+/* foto da notícia bem escurecida no fundo */
+.noticia-banner-foto {
+    position: absolute;
+    inset: 0;
+}
+
+.noticia-banner-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.28;
+    filter: saturate(0.8);
+}
+
+.noticia-banner-foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(5, 16, 58, 0.95) 0%, rgba(8, 26, 94, 0.7) 60%, rgba(8, 26, 94, 0.4) 100%);
+}
+
+.noticia-banner-conteudo {
+    position: relative;
+}
+
+.noticia-titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+    max-width: 1000px;
+    margin: 4px 0 24px;
+}
+
+.noticia-resumo {
+    max-width: 620px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #d6e0ff;
+}
+
+.voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--azul);
+    text-decoration: none;
+    margin-top: 56px;
+}
+
+.voltar span {
+    transition: transform 0.3s var(--suave);
+}
+
+.voltar:hover span {
+    transform: translateX(-5px);
+}
+
+.voltar-claro {
+    color: var(--claro);
+    margin: 0 0 32px;
+}
+
+.conteudo-estreito {
+    max-width: 1000px;
+}
+
+.noticia-corpo {
+    padding-top: 80px;
+}
+
+/* carrossel de fotos */
+.fotos-carrossel {
+    margin-bottom: 64px;
+    outline: none;
+}
+
+.fotos-janela {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--raio);
+    background: var(--marinho-escuro);
+}
+
+.fotos-trilho {
+    display: flex;
+    transition: transform 0.7s var(--suave);
+}
+
+.fotos-slide {
+    flex: 0 0 100%;
+}
+
+/* "contain" mostra a foto inteira, sem cortar */
+.fotos-slide img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+}
+
+.fotos-seta {
+    position: absolute;
+    top: 50%;
+    width: 52px;
+    height: 52px;
+    margin-top: -26px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--marinho);
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s var(--suave), background 0.3s;
+}
+
+.fotos-seta:hover {
+    background: #ffffff;
+    transform: scale(1.08);
+}
+
+.fotos-seta-esq {
+    left: 18px;
+}
+
+.fotos-seta-dir {
+    right: 18px;
+}
+
+.fotos-contador {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(5, 16, 58, 0.7);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fotos-pontos {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.fotos-pontos button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #c5d2ee;
+    cursor: pointer;
+    transition: width 0.4s var(--suave), background 0.4s;
+}
+
+.fotos-pontos button.ativo {
+    width: 30px;
+    background: var(--azul);
+}
+
+.noticia-foto-unica {
+    margin-bottom: 64px;
+}
+
+.noticia-foto-unica img {
+    width: 100%;
+    border-radius: var(--raio);
+}
+
+/* texto da notícia (vem do editor do painel) */
+.noticia-texto {
+    max-width: 760px;
+}
+
+.noticia-texto p,
+.noticia-texto li {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--cinza);
+}
+
+.noticia-texto p {
+    margin-bottom: 20px;
+}
+
+.noticia-texto h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 4.5vw, 52px);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--marinho);
+    margin-bottom: 24px;
+}
+
+.noticia-texto h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin: 44px 0 16px;
+}
+
+.noticia-texto h3::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+}
+
+.noticia-texto ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+}
+
+.noticia-texto li {
+    margin-bottom: 8px;
+}
+
+.noticia-texto li::marker {
+    color: var(--azul);
+}
+
+.noticia-texto strong {
+    color: var(--marinho);
+}
+
+.noticia-texto a {
+    color: var(--azul);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.noticia-texto .texto-destaque {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--marinho);
+    margin-top: 12px;
+}
+
+.noticia-texto .creditos {
+    font-size: 14px;
+    border-top: 1px solid #e2e8f5;
+    padding-top: 18px;
+    margin-top: 28px;
+}
+
 /* FOCO VISÍVEL (quem navega pelo teclado) */
 a:focus-visible,
 button:focus-visible {
@@ -1073,6 +1345,10 @@ button:focus-visible {
     .inscricao-luz,
     .hero-rolar span {
         animation: none;
+    }
+
+    .fotos-trilho {
+        transition: none;
     }
 
     .faixa {
@@ -1191,6 +1467,40 @@ button:focus-visible {
 
     .inscricao {
         padding: 100px 0;
+    }
+
+    .noticia-banner {
+        padding: 120px 0 64px;
+    }
+
+    .noticia-resumo,
+    .noticia-texto p,
+    .noticia-texto li {
+        font-size: 16px;
+    }
+
+    .noticia-corpo {
+        padding-top: 48px;
+    }
+
+    .fotos-seta {
+        width: 40px;
+        height: 40px;
+        margin-top: -20px;
+        font-size: 24px;
+    }
+
+    .fotos-seta-esq {
+        left: 10px;
+    }
+
+    .fotos-seta-dir {
+        right: 10px;
+    }
+
+    .fotos-carrossel,
+    .noticia-foto-unica {
+        margin-bottom: 44px;
     }
 
     .rodape-credito {

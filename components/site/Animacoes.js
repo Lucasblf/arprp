@@ -15,7 +15,8 @@ export function Movimento({ children }) {
 
 const deslocamento = { baixo: { y: 48 }, esquerda: { x: -60 }, direita: { x: 60 }, zoom: { scale: 0.92 } };
 
-export function Revelar({ children, de = "baixo", atraso = 0, className, como = "div", ...resto }) {
+// "quanto": que parte do bloco precisa estar na tela para ele aparecer (textos longos usam pouco)
+export function Revelar({ children, de = "baixo", atraso = 0, quanto = 0.2, className, como = "div", ...resto }) {
   const Tag = motion[como];
   return (
     <Tag
@@ -23,7 +24,7 @@ export function Revelar({ children, de = "baixo", atraso = 0, className, como = 
       className={className}
       initial={{ opacity: 0, ...deslocamento[de] }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: quanto }}
       transition={{ duration: 0.9, ease: suave, delay: atraso }}
       {...resto}
     >

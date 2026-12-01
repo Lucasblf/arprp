@@ -1,51 +1,47 @@
-import "@/styles/index.css";
-import Cabecalho from "@/components/Cabecalho";
-import MenuCelular from "@/components/MenuCelular";
-import Carrossel from "@/components/Carrossel";
-import CarrosselDestaques from "@/components/CarrosselDestaques";
-import Inscricao from "@/components/Inscricao";
-import Rodape from "@/components/Rodape";
-import {
-  buscarDestaques,
-  buscarConquistas,
-  buscarDiretoria,
-  buscarPatrocinadores,
-  buscarTextos,
-} from "@/lib/db";
+// PÁGINA INICIAL (com animações). Tudo vem do banco e é editado pelo painel.
+import Topo from "@/components/site/Topo";
+import Hero from "@/components/site/Hero";
+import { Revelar, Escalonar, Item } from "@/components/site/Animacoes";
+import { Inscricao, Rodape } from "@/components/site/Partes";
+import CarrosselDestaques from "@/components/site/CarrosselDestaques";
+import { foto } from "@/lib/fotos";
+import { buscarDestaques, buscarConquistas, buscarDiretoria, buscarPatrocinadores, buscarTextos } from "@/lib/db";
 
-// A página é guardada pronta e refeita no máximo a cada 60 segundos com o que estiver no banco
 export const revalidate = 60;
 
-function GrupoApoiadores({ apoiadores, copia }) {
+function Cabecalho({ sobre, titulo, destaque, claro, children }) {
   return (
-    <div className="faixa-grupo" aria-hidden={copia ? "true" : undefined}>
-      {apoiadores.map((a) => (
-        <div className="apoiador" key={a.id}>
-          <span className="apoiador-letra">{a.nome[0].toUpperCase()}</span>
-          {a.nome}
-        </div>
-      ))}
-    </div>
+    <Revelar className="cabecalho-secao">
+      <div>
+        <p className={`sobretitulo ${claro ? "sobretitulo-claro" : ""}`}>{sobre}</p>
+        <h2 className="titulo-secao">
+          {titulo} {destaque && <span className="destaque">{destaque}</span>}
+        </h2>
+      </div>
+      {children}
+    </Revelar>
   );
 }
 
-function InfoGrid({ titulo, valor, dias, horario, idade, elite }) {
-  const itens = [
-    [valor, "VALOR"],
-    [dias, "DIAS"],
-    [horario, "HORÁRIO"],
-    [idade, "IDADE"],
+function Turma({ nome, t, prefixo }) {
+  const linhas = [
+    ["Valor", t[`${prefixo}_valor`]],
+    ["Dias", t[`${prefixo}_dias`]],
+    ["Horário", t[`${prefixo}_horario`]],
+    ["Idade", t[`${prefixo}_idade`]],
   ];
   return (
-    <div className={elite ? "info-grid info-grid-elite" : "info-grid"}>
-      <span className="info-titulo">{titulo}</span>
-      {itens.map(([v, rotulo]) => (
-        <div className="info-item" key={rotulo}>
-          <span className="info-valor">{v}</span>
-          <span className="info-rotulo">{rotulo}</span>
-        </div>
-      ))}
-    </div>
+    <Item className="turma">
+      <h3>{nome}</h3>
+      <dl>
+        {linhas.map(([rotulo, valor]) => (
+          <div key={rotulo}>
+            <dt>{rotulo}</dt>
+            <dd>{valor}</dd>
+          </div>
+        ))}
+      </dl>
+    </Item>
   );
 }
 
@@ -57,183 +53,173 @@ export default async function Inicio() {
     buscarPatrocinadores(),
     buscarTextos(),
   ]);
+  const enderecoMapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${t.endereco_rua}, São José do Rio Preto - SP`
+  )}`;
 
   return (
     <>
-      <Cabecalho naInicial />
+      <Topo whatsapp={t.whatsapp_link} />
 
-      {/* SEÇÃO INÍCIO */}
-      <section className="container" id="inicio">
-        <div className="hero-content">
-          <div className="topo-menu">
-            <p className="localizacao">SÃO JOSÉ DO RIO PRETO · SP</p>
-            <MenuCelular naInicial />
-          </div>
+      <main>
+        <Hero descricao={t.inicio_descricao} />
 
-          <h1>
-            MOVIMENTO QUE<br />
-            <span className="destaque-claro">TRANSFORMA</span>
-          </h1>
+        {/* PROJETO */}
+        <section className="secao projeto" id="projeto">
+          <div className="conteudo projeto-grade">
+            <Revelar de="esquerda" className="projeto-foto">
+              <img
+                src="/img/web/criancas-1920.webp"
+                srcSet="/img/web/criancas-960.webp 960w, /img/web/criancas-1920.webp 1920w"
+                sizes="(max-width: 900px) 100vw, 50vw"
+                alt="Grupo de crianças e adolescentes da ARPA reunidos na pista de atletismo"
+                loading="lazy"
+              />
+            </Revelar>
 
-          <p className="descricao">{t.inicio_descricao}</p>
-        </div>
-      </section>
-
-      {/* SEÇÃO PROJETO */}
-      <section className="secao-professor" id="projeto">
-        <div className="professor-wrapper">
-          <div className="container-professor">
-            <img
-              className="imagem-professor"
-              alt="Grupo de crianças e adolescentes da ARPA-RP reunidos na pista de atletismo"
-              src="/img/criancas.webp"
-            />
-          </div>
-
-          <div className="professor-conteudo">
-            <p className="subtitulo-iniciacao">PROJETO DE INICIAÇÃO</p>
-            <h2>
-              O PRIMEIRO PASSO <span className="destaque">COMEÇA AQUI</span>
-            </h2>
-            <p className="texto-principal">{t.projeto_texto}</p>
-            <p className="texto-secundario">{t.projeto_texto_elite}</p>
-
-            <InfoGrid
-              titulo="CRIANÇAS"
-              valor={t.criancas_valor}
-              dias={t.criancas_dias}
-              horario={t.criancas_horario}
-              idade={t.criancas_idade}
-            />
-            <InfoGrid
-              elite
-              titulo="ADOLESCENTES E ATLETAS DE ELITE"
-              valor={t.elite_valor}
-              dias={t.elite_dias}
-              horario={t.elite_horario}
-              idade={t.elite_idade}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO NOVIDADES */}
-      <section className="secao-novidades" id="novidades">
-        <div className="conteudo-central">
-          <div className="titulo-novidades">
-            <div>
-              <p className="subtitulo-secao">ACOMPANHE A NOSSA JORNADA</p>
-              <h2 className="titulo-secao">NOVIDADES</h2>
+            <div className="projeto-texto">
+              <Revelar>
+                <p className="sobretitulo">Projeto de iniciação · Correndo para o Futuro</p>
+                <h2 className="titulo-secao">
+                  O primeiro passo <span className="destaque">começa aqui</span>
+                </h2>
+                <p className="texto-grande">{t.projeto_texto}</p>
+              </Revelar>
+              <Escalonar className="turmas">
+                <Turma nome="Crianças" t={t} prefixo="criancas" />
+                <Turma nome="Adolescentes e elite" t={t} prefixo="elite" />
+              </Escalonar>
             </div>
-            <p className="nota-novidades">
-              Histórias, encontros e conquistas<br />
-              que fazem a diferença.
-            </p>
           </div>
+        </section>
 
-          <div className="grade-novidades">
-            {novidades.map((n) => {
-              const link = `/noticias/${n.slug}`;
-              return (
-                <article className="card-novidade" key={n.slug}>
-                  <a className="card-imagem" href={link}>
-                    <img src={n.capa_url} alt={n.capa_alt} loading="lazy" />
+        {/* NOVIDADES */}
+        <section className="secao novidades" id="novidades">
+          <div className="conteudo">
+            <Cabecalho sobre="Acompanhe a nossa jornada" titulo="Novidades">
+              <p className="nota">Histórias, encontros e conquistas que fazem a diferença.</p>
+            </Cabecalho>
+            <Escalonar className="grade-cartoes">
+              {novidades.map((n) => (
+                <Item key={n.slug} como="article" className="cartao-noticia">
+                  <a href={`/noticias/${n.slug}`} className="cartao-noticia-link">
+                    <div className="cartao-noticia-foto">
+                      <img src={foto(n.capa_url)} alt={n.capa_alt ?? ""} loading="lazy" />
+                    </div>
+                    <div className="cartao-noticia-texto">
+                      <p className="etiqueta">{n.etiqueta}</p>
+                      <h3>{n.titulo}</h3>
+                      <p>{n.descricao}</p>
+                      <span className="ler-mais">
+                        Ler notícia <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
                   </a>
-                  <div className="card-texto">
-                    <p className="card-etiqueta">{n.etiqueta}</p>
-                    <h3>
-                      <a href={link}>{n.titulo}</a>
-                    </h3>
-                    <p className="card-descricao">{n.descricao}</p>
-                    <a className="card-seta" href={link} aria-label={`Ver a página ${n.titulo}`}>↗</a>
-                  </div>
-                </article>
-              );
-            })}
+                </Item>
+              ))}
+            </Escalonar>
           </div>
+        </section>
 
-          {/* DESTAQUES (conquistas) */}
-          {conquistas.length > 0 && <h2 className="titulo-secao titulo-destaques">DESTAQUES</h2>}
-          <CarrosselDestaques
-            itens={conquistas.map(({ titulo, etiqueta, descricao, imagem_url, imagem_alt }) => ({
-              titulo,
-              etiqueta,
-              descricao,
-              imagem_url,
-              imagem_alt,
-            }))}
-          />
-        </div>
-      </section>
+        {/* DESTAQUES */}
+        {conquistas.length > 0 && (
+          <section className="secao destaques-secao" id="destaques">
+            <div className="conteudo">
+              <Cabecalho sobre="Orgulho da pista" titulo="Destaques" claro />
+              <Revelar>
+                <CarrosselDestaques
+                  itens={conquistas.map((q) => ({
+                    titulo: q.titulo,
+                    etiqueta: q.etiqueta,
+                    descricao: q.descricao,
+                    imagem_url: foto(q.imagem_url),
+                    imagem_alt: q.imagem_alt,
+                  }))}
+                />
+              </Revelar>
+            </div>
+          </section>
+        )}
 
-      {/* SEÇÃO DIRETORIA */}
-      <section className="secao-diretoria" id="diretoria">
-        <div className="conteudo-central">
-          <p className="subtitulo-secao">QUEM FAZ ACONTECER</p>
-          <h2 className="titulo-secao">
-            DIRETORIA <span className="destaque">E EQUIPE</span>
-          </h2>
-
-          <Carrossel
-            nome="diretoria"
-            classe="carrossel-diretoria"
-            itens={diretoria.map((p) => (
-              <article className="membro" key={p.id}>
-                <img src={p.foto_url} alt={p.foto_alt} loading="lazy" />
-                <div className="membro-texto">
+        {/* EQUIPE */}
+        <section className="secao equipe" id="equipe">
+          <div className="conteudo">
+            <Cabecalho sobre="Quem faz acontecer" titulo="Diretoria" destaque="e equipe" />
+          </div>
+          <Escalonar className="equipe-faixa conteudo" intervalo={0.08}>
+            {diretoria.map((p) => (
+              <Item key={p.id} className="pessoa">
+                <img src={foto(p.foto_url)} alt={p.foto_alt ?? p.nome} loading="lazy" />
+                <div className="pessoa-texto">
                   <h3>{p.nome}</h3>
                   <p>{p.funcao}</p>
                 </div>
-              </article>
+              </Item>
             ))}
-          />
-        </div>
-      </section>
+          </Escalonar>
+        </section>
 
-      {/* SEÇÃO PATROCINADORES */}
-      <section className="secao-apoiadores" id="patrocinadores">
-        <div className="titulo-apoiadores">
-          <p className="subtitulo-secao">QUEM CAMINHA COM A GENTE</p>
-          <h2 className="titulo-secao">
-            PATROCINADORES <span className="destaque">E APOIADORES</span>
-          </h2>
-        </div>
-
-        <div className="faixa">
-          <div className="faixa-trilho">
-            <GrupoApoiadores apoiadores={apoiadores} />
-            {/* Cópia da lista: faz a faixa parecer infinita */}
-            <GrupoApoiadores apoiadores={apoiadores} copia />
+        {/* PATROCINADORES */}
+        <section className="secao apoiadores" id="apoiadores">
+          <div className="conteudo">
+            <Cabecalho sobre="Quem caminha com a gente" titulo="Patrocinadores" destaque="e apoiadores" />
           </div>
-        </div>
-      </section>
+          <Revelar className="faixa">
+            <div className="faixa-trilho">
+              {[false, true].map((copia) => (
+                <div className="faixa-grupo" key={String(copia)} aria-hidden={copia ? "true" : undefined}>
+                  {apoiadores.map((a) => (
+                    <span className="apoiador" key={a.id}>
+                      <span className="apoiador-letra">{a.nome[0].toUpperCase()}</span>
+                      {a.nome}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </Revelar>
+        </section>
 
-      {/* SEÇÃO MAPA */}
-      <section className="secao-mapa" id="mapa">
-        <div className="conteudo-central">
-          <p className="subtitulo-secao">VENHA NOS VISITAR</p>
-          <h2 className="titulo-secao">ONDE FICA</h2>
-          <p className="endereco">
-            {t.endereco_local}<br />
-            {t.endereco_rua}<br />
-            {t.endereco_bairro}
-          </p>
-          <p className="endereco">Um espaço para descobrir a força do seu movimento.</p>
-          <div className="moldura-mapa">
-            <iframe
-              src={t.mapa_link}
-              width="600"
-              height="450"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-            ></iframe>
+        {/* ONDE FICA */}
+        <section className="secao local" id="local">
+          <div className="conteudo local-grade">
+            <Revelar de="esquerda" className="local-texto">
+              <p className="sobretitulo">Venha nos visitar</p>
+              <h2 className="titulo-secao">Onde fica</h2>
+              <address>
+                <strong>{t.endereco_local}</strong>
+                <span>{t.endereco_rua}</span>
+                <span>{t.endereco_bairro}</span>
+              </address>
+              <ul className="local-horarios">
+                <li>
+                  <strong>Crianças</strong> {t.criancas_dias} · {t.criancas_horario}
+                </li>
+                <li>
+                  <strong>Elite</strong> {t.elite_dias} · {t.elite_horario}
+                </li>
+              </ul>
+            </Revelar>
+            <Revelar de="direita" atraso={0.15} className="local-mapa-coluna">
+              <div className="local-mapa">
+                <iframe
+                  src={t.mapa_link}
+                  title="Mapa do Centro Esportivo do Eldorado"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+              <a className="botao local-botao" href={enderecoMapa} target="_blank" rel="noopener">
+                Como chegar <span aria-hidden="true">↗</span>
+              </a>
+            </Revelar>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <Inscricao id="inscricao" whatsapp={t.whatsapp_link} />
+        <Inscricao whatsapp={t.whatsapp_link} />
+      </main>
+
       <Rodape />
     </>
   );

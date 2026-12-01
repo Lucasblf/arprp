@@ -1,19 +1,21 @@
 "use client";
-// HEADER DO SITE NOVO
+// HEADER DO SITE
 // Transparente em cima da foto; quando a pessoa desce, fica branco, menor e com sombra.
 // No celular, o botão de 3 barrinhas abre um menu de tela cheia com os links entrando em cascata.
+// Nas páginas de notícia (naInicial = false) os links levam de volta para as seções da página inicial.
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 
-const links = [
-  ["#projeto", "Projeto"],
-  ["#novidades", "Novidades"],
-  ["#destaques", "Destaques"],
-  ["#equipe", "Equipe"],
-  ["#local", "Onde fica"],
+const secoes = [
+  ["projeto", "Projeto"],
+  ["novidades", "Novidades"],
+  ["destaques", "Destaques"],
+  ["equipe", "Equipe"],
+  ["local", "Onde fica"],
 ];
 
-export default function Topo({ whatsapp }) {
+export default function Topo({ whatsapp, naInicial = true }) {
+  const links = secoes.map(([id, texto]) => [naInicial ? `#${id}` : `/#${id}`, texto]);
   const { scrollY } = useScroll();
   const [rolou, setRolou] = useState(false);
   const [aberto, setAberto] = useState(false);
@@ -34,7 +36,7 @@ export default function Topo({ whatsapp }) {
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       >
-        <a className="topo-marca" href="#inicio" onClick={() => setAberto(false)}>
+        <a className="topo-marca" href={naInicial ? "#inicio" : "/"} onClick={() => setAberto(false)}>
           <img src="/img/web/logo_sem_fundo-960.webp" alt="" width="44" height="44" />
           <span>ARPA</span>
         </a>
