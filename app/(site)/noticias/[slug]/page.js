@@ -18,7 +18,21 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const noticia = await buscarNoticia(slug);
   if (!noticia) return {};
-  return { title: `${noticia.titulo} | ARPA`, description: noticia.descricao };
+  // Ao compartilhar a notícia, a prévia mostra a foto de capa dela (sem capa, usa a imagem geral do site)
+  const imagem = noticia.capa_url ? foto(noticia.capa_url, 1920) : "/og.jpg";
+  return {
+    title: `${noticia.titulo} | ARPA`,
+    description: noticia.descricao,
+    openGraph: {
+      type: "article",
+      locale: "pt_BR",
+      siteName: "ARPA",
+      title: noticia.titulo,
+      description: noticia.descricao,
+      images: [{ url: imagem, alt: noticia.capa_alt ?? noticia.titulo }],
+    },
+    twitter: { card: "summary_large_image", images: [imagem] },
+  };
 }
 
 function Voltar({ claro }) {

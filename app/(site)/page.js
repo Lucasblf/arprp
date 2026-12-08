@@ -3,6 +3,7 @@ import Topo from "@/components/site/Topo";
 import Hero from "@/components/site/Hero";
 import { Revelar, Escalonar, Item } from "@/components/site/Animacoes";
 import { Inscricao, Rodape } from "@/components/site/Partes";
+import CartaoNoticia from "@/components/site/CartaoNoticia";
 import CarrosselDestaques from "@/components/site/CarrosselDestaques";
 import { foto } from "@/lib/fotos";
 import { buscarDestaques, buscarConquistas, buscarDiretoria, buscarPatrocinadores, buscarTextos } from "@/lib/db";
@@ -23,7 +24,8 @@ function Cabecalho({ sobre, titulo, destaque, claro, children }) {
   );
 }
 
-function Turma({ nome, t, prefixo }) {
+// Cartão de uma turma. "texto" é opcional (a turma de elite usa o "Texto da turma de elite" do painel)
+function Turma({ nome, t, prefixo, texto }) {
   const linhas = [
     ["Valor", t[`${prefixo}_valor`]],
     ["Dias", t[`${prefixo}_dias`]],
@@ -33,6 +35,7 @@ function Turma({ nome, t, prefixo }) {
   return (
     <Item className="turma">
       <h3>{nome}</h3>
+      {texto && <p className="turma-texto">{texto}</p>}
       <dl>
         {linhas.map(([rotulo, valor]) => (
           <div key={rotulo}>
@@ -87,7 +90,7 @@ export default async function Inicio() {
               </Revelar>
               <Escalonar className="turmas">
                 <Turma nome="Crianças" t={t} prefixo="criancas" />
-                <Turma nome="Adolescentes e elite" t={t} prefixo="elite" />
+                <Turma nome="Adolescentes e elite" t={t} prefixo="elite" texto={t.projeto_texto_elite} />
               </Escalonar>
             </div>
           </div>
@@ -101,23 +104,14 @@ export default async function Inicio() {
             </Cabecalho>
             <Escalonar className="grade-cartoes">
               {novidades.map((n) => (
-                <Item key={n.slug} como="article" className="cartao-noticia">
-                  <a href={`/noticias/${n.slug}`} className="cartao-noticia-link">
-                    <div className="cartao-noticia-foto">
-                      <img src={foto(n.capa_url)} alt={n.capa_alt ?? ""} loading="lazy" />
-                    </div>
-                    <div className="cartao-noticia-texto">
-                      <p className="etiqueta">{n.etiqueta}</p>
-                      <h3>{n.titulo}</h3>
-                      <p>{n.descricao}</p>
-                      <span className="ler-mais">
-                        Ler notícia <span aria-hidden="true">→</span>
-                      </span>
-                    </div>
-                  </a>
-                </Item>
+                <CartaoNoticia key={n.slug} n={n} />
               ))}
             </Escalonar>
+            <Revelar className="ver-todas">
+              <a className="botao" href="/noticias">
+                Ver todas as notícias <span aria-hidden="true">→</span>
+              </a>
+            </Revelar>
           </div>
         </section>
 

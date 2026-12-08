@@ -24,7 +24,7 @@ export default async function LayoutAdmin({ children }) {
         <a className="painel-marca" href="/admin">
           <img src="/img/logo_sem_fundo.webp" alt="" />
           <span>
-            ARPA-RP <small>PAINEL</small>
+            ARPA <small>PAINEL</small>
           </span>
         </a>
         <nav>

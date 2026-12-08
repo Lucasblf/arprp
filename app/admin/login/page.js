@@ -4,7 +4,7 @@ import { usuarioAtual } from "@/lib/auth";
 import FormLogin from "@/components/admin/FormLogin";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Entrar | Painel ARPA-RP" };
+export const metadata = { title: "Entrar | Painel ARPA" };
 
 export default async function Login() {
   if (await usuarioAtual()) redirect("/admin"); // já está logado
@@ -14,7 +14,7 @@ export default async function Login() {
         <div className="login-marca">
           <img src="/img/logo_sem_fundo.webp" alt="" />
           <span>
-            ARPA-RP <small>PAINEL</small>
+            ARPA <small>PAINEL</small>
           </span>
         </div>
         <h1>Entrar</h1>

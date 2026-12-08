@@ -23,7 +23,7 @@ export default async function InicioPainel() {
     <>
       <h1>Olá! 👋</h1>
       <p className="ajuda">
-        Aqui você atualiza o site da ARPA-RP sem mexer em código. Escolha o que quer mudar. Tudo que
+        Aqui você atualiza o site da ARPA sem mexer em código. Escolha o que quer mudar. Tudo que
         você salvar aparece no site na mesma hora.
       </p>
       <div className="grade-inicio">

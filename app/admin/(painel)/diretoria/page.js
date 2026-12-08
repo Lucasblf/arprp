@@ -7,7 +7,7 @@ const campos = [
   { nome: "nome", rotulo: "Nome", obrigatorio: true },
   { nome: "funcao", rotulo: "Função", obrigatorio: true, exemplo: "DIRETOR", ajuda: "Aparece em letras maiúsculas no site." },
   { nome: "foto_url", rotulo: "Foto", tipo: "foto", pasta: "diretoria", ajuda: "Foto em pé (vertical) fica melhor." },
-  { nome: "foto_alt", rotulo: "Descrição da foto", exemplo: "Cleber, diretor da ARPA-RP" },
+  { nome: "foto_alt", rotulo: "Descrição da foto", exemplo: "Cleber, diretor da ARPA" },
 ];
 
 export default async function Diretoria({ searchParams }) {
