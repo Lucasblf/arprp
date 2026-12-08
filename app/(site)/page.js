@@ -56,9 +56,6 @@ export default async function Inicio() {
     buscarPatrocinadores(),
     buscarTextos(),
   ]);
-  const enderecoMapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${t.endereco_rua}, São José do Rio Preto - SP`
-  )}`;
 
   return (
     <>
@@ -204,9 +201,6 @@ export default async function Inicio() {
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
-              <a className="botao local-botao" href={enderecoMapa} target="_blank" rel="noopener">
-                Como chegar <span aria-hidden="true">↗</span>
-              </a>
             </Revelar>
           </div>
         </section>

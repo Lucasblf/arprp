@@ -1,7 +1,7 @@
 "use client";
 // ABERTURA (HERO) DO SITE NOVO
 // Foto grande ao fundo que se move mais devagar que a página (efeito de profundidade),
-// título subindo palavra por palavra e um indicador de "role para baixo".
+// e título subindo palavra por palavra.
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { TituloAnimado } from "./Animacoes";
@@ -51,17 +51,6 @@ export default function Hero({ descricao }) {
           {descricao}
         </motion.p>
       </motion.div>
-
-      <motion.a
-        href="#projeto"
-        className="hero-rolar"
-        aria-label="Rolar para baixo"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6 }}
-      >
-        <span />
-      </motion.a>
     </section>
   );
 }

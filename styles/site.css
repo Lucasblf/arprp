@@ -412,35 +412,6 @@ a {
 }
 
 
-/* indicador de rolar: um "mouse" com uma bolinha descendo */
-.hero-rolar {
-    position: absolute;
-    left: 50%;
-    bottom: 34px;
-    width: 26px;
-    height: 42px;
-    margin-left: -13px;
-    border: 2px solid rgba(255, 255, 255, 0.7);
-    border-radius: 14px;
-}
-
-.hero-rolar span {
-    position: absolute;
-    left: 50%;
-    top: 8px;
-    width: 4px;
-    height: 8px;
-    margin-left: -2px;
-    border-radius: 2px;
-    background: #ffffff;
-    animation: rolar-dica 1.8s var(--suave) infinite;
-}
-
-@keyframes rolar-dica {
-    0% { transform: translateY(0); opacity: 1; }
-    70% { transform: translateY(14px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 0; }
-}
 
 
 /* PROJETO */
@@ -1388,8 +1359,7 @@ button:focus-visible {
     }
 
     .faixa-trilho,
-    .inscricao-luz,
-    .hero-rolar span {
+    .inscricao-luz {
         animation: none;
     }
 
