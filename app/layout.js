@@ -1,10 +1,6 @@
 // CONFIGURAÇÕES BÁSICAS (vale para o site e para o painel)
+import { SITE } from "@/lib/site";
 
-// Endereço oficial do site. A Vercel informa sozinha (hoje arprp.vercel.app; quando tiver o
-// domínio .com.br, passa a ser ele). Serve para montar os links completos da prévia de compartilhamento.
-const SITE = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
 
 const descricao =
   "Conheça a ARPA, Associação Riopretense Pró Atletismo. Acompanhe nossos projetos, novidades e iniciativas de incentivo ao atletismo em Rio Preto.";

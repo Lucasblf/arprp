@@ -1,7 +1,5 @@
 // REGRAS PARA O GOOGLE (/robots.txt): pode olhar o site, mas não o painel nem as rotas internas
-const SITE = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+import { SITE } from "@/lib/site";
 
 export default function robots() {
   return {
