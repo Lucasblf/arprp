@@ -6,6 +6,7 @@ import FormNoticia from "@/components/admin/FormNoticia";
 import EnviarFotos from "@/components/admin/EnviarFotos";
 import BotoesOrdem from "@/components/admin/BotoesOrdem";
 import BotaoExcluir from "@/components/admin/BotaoExcluir";
+import AjustarFotoNoticia from "@/components/admin/AjustarFotoNoticia";
 import Aviso from "@/components/admin/Aviso";
 
 export default async function EditarNoticia({ params, searchParams }) {
@@ -50,6 +51,7 @@ export default async function EditarNoticia({ params, searchParams }) {
             </div>
             <button className="botao botao-claro">Salvar</button>
           </form>
+          <AjustarFotoNoticia id={f.id} noticiaId={noticia.id} url={f.url} />
           <BotoesOrdem tabela="fotos_noticia" id={f.id} volta={volta} primeiro={i === 0} ultimo={i === fotos.length - 1} />
           <BotaoExcluir tabela="fotos_noticia" id={f.id} volta={volta} pergunta="Tirar esta foto da notícia?" texto="Tirar" />
         </div>

@@ -19,6 +19,7 @@
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-easy-crop": "^6.2.5",
     "sanitize-html": "^2.18.2"
   },
   "overrides": {

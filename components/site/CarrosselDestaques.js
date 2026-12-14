@@ -1,7 +1,7 @@
 "use client";
 // CARROSSEL DOS DESTAQUES (conquistas)
 // Mostra um destaque por vez e passa sozinho para a esquerda a cada 5 segundos.
-// Tem setas, bolinhas, botão de pausar, arrastar com o dedo no celular, e para quando o mouse está em cima.
+// Sem botões: dá para arrastar com o dedo (ou com o mouse) e usar as setas do teclado; para com o mouse em cima.
 // Com um destaque só, mostra o cartão parado (igual ao site original).
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -27,7 +27,6 @@ export default function CarrosselDestaques({ itens }) {
   const total = itens.length;
   const [atual, setAtual] = useState(0); // pode chegar a "total" (a cópia do 1º, para dar a volta sem pulo)
   const [animar, setAnimar] = useState(true);
-  const [pausado, setPausado] = useState(false); // pausa pelo botão
   const [mouseEmCima, setMouseEmCima] = useState(false);
   const [menosMovimento, setMenosMovimento] = useState(false);
   const inicioToque = useRef(null);
@@ -63,10 +62,6 @@ export default function CarrosselDestaques({ itens }) {
     }
   }, [atual, total, menosMovimento]);
 
-  const irPara = (i) => {
-    setAnimar(!menosMovimento);
-    setAtual(i);
-  };
 
   // Chegou na cópia do 1º: volta para o 1º de verdade sem o visitante perceber
   useEffect(() => {
@@ -80,10 +75,10 @@ export default function CarrosselDestaques({ itens }) {
 
   // Passa sozinho a cada 5 s (o tempo recomeça quando alguém clica)
   useEffect(() => {
-    if (total < 2 || pausado || mouseEmCima || menosMovimento) return;
+    if (total < 2 || mouseEmCima || menosMovimento) return;
     const relogio = setTimeout(proximo, TEMPO);
     return () => clearTimeout(relogio);
-  }, [atual, total, pausado, mouseEmCima, menosMovimento, proximo]);
+  }, [atual, total, mouseEmCima, menosMovimento, proximo]);
 
   if (total === 0) return null;
   if (total === 1) return <Cartao q={itens[0]} />;
@@ -101,17 +96,23 @@ export default function CarrosselDestaques({ itens }) {
       onMouseLeave={() => setMouseEmCima(false)}
       onFocus={() => setMouseEmCima(true)}
       onBlur={() => setMouseEmCima(false)}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") proximo();
+        if (e.key === "ArrowLeft") anterior();
+      }}
     >
       <div
         className="destaques-janela"
-        onTouchStart={(e) => (inicioToque.current = e.touches[0].clientX)}
-        onTouchEnd={(e) => {
+        onPointerDown={(e) => (inicioToque.current = e.clientX)}
+        onPointerUp={(e) => {
           if (inicioToque.current === null) return;
-          const distancia = e.changedTouches[0].clientX - inicioToque.current;
+          const distancia = e.clientX - inicioToque.current;
           inicioToque.current = null;
           if (distancia < -40) proximo();
           if (distancia > 40) anterior();
         }}
+        onPointerCancel={() => (inicioToque.current = null)}
       >
         <div
           className="destaques-trilho"
@@ -135,36 +136,6 @@ export default function CarrosselDestaques({ itens }) {
         </div>
       </div>
 
-      <div className="destaques-controles">
-        <button type="button" className="destaques-seta" onClick={anterior} aria-label="Destaque anterior">
-          ‹
-        </button>
-        <div className="destaques-pontos">
-          {itens.map((q, i) => (
-            <button
-              type="button"
-              key={i}
-              className={i === ativo ? "ativo" : ""}
-              onClick={() => irPara(i)}
-              aria-label={`Ir para o destaque ${i + 1}: ${q.titulo}`}
-              aria-current={i === ativo ? "true" : undefined}
-            />
-          ))}
-        </div>
-        <button type="button" className="destaques-seta" onClick={proximo} aria-label="Próximo destaque">
-          ›
-        </button>
-        {!menosMovimento && (
-          <button
-            type="button"
-            className="destaques-pausa"
-            onClick={() => setPausado((p) => !p)}
-            aria-label={pausado ? "Continuar passando os destaques" : "Pausar os destaques"}
-          >
-            {pausado ? "▶" : "❚❚"}
-          </button>
-        )}
-      </div>
     </div>
   );
 }

@@ -157,6 +157,14 @@ export async function adicionarFotos(noticiaId, urls, alt = "") {
   atualizarSite();
 }
 
+// Foto da notícia ajustada no editor: troca o endereço pela versão recortada
+export async function trocarUrlFoto(id, url) {
+  await exigirAdmin();
+  if (typeof url !== "string" || !url.startsWith("https://")) throw new Error("Endereço de foto inválido");
+  await sql`UPDATE fotos_noticia SET url = ${url} WHERE id = ${Number(id)}`;
+  atualizarSite();
+}
+
 export async function salvarFoto(fd) {
   await exigirAdmin();
   const noticiaId = texto(fd, "noticia_id");

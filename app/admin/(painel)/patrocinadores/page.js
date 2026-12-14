@@ -6,7 +6,7 @@ import Aviso from "@/components/admin/Aviso";
 const campos = [
   { nome: "nome", rotulo: "Nome", obrigatorio: true, exemplo: "grupomacali", ajuda: "Do jeito que deve aparecer na faixa." },
   { nome: "link", rotulo: "Link (opcional)", exemplo: "https://www.instagram.com/grupomacali/", ajuda: "Para onde leva o cartão na página de patrocinadores. Vazio: usa o Instagram com o nome cadastrado." },
-  { nome: "logo_url", rotulo: "Foto de perfil (opcional)", tipo: "foto", pasta: "patrocinadores", ajuda: "Aparece no círculo. Sem foto, o círculo mostra a primeira letra do nome." },
+  { nome: "logo_url", rotulo: "Foto de perfil (opcional)", tipo: "foto", pasta: "patrocinadores", aspecto: 1, redondo: true, ajuda: "Aparece no círculo. Sem foto, o círculo mostra a primeira letra do nome." },
 ];
 
 export default async function Patrocinadores({ searchParams }) {
@@ -21,6 +21,7 @@ export default async function Patrocinadores({ searchParams }) {
         tabela="patrocinadores"
         itens={itens}
         campos={campos}
+        imagem="logo_url"
         titulo="nome"
         nomeItem="patrocinador"
         perguntaExcluir={(p) => `Tirar ${p.nome} da faixa?`}

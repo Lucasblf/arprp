@@ -11,7 +11,7 @@ function Campos({ campos, item = {}, prefixo }) {
       {campos.map((c) => {
         const id = `${prefixo}-${c.nome}`;
         if (c.tipo === "foto") {
-          return <CampoFoto key={c.nome} nome={c.nome} rotulo={c.rotulo} inicial={item[c.nome]} pasta={c.pasta} ajuda={c.ajuda} />;
+          return <CampoFoto key={c.nome} nome={c.nome} rotulo={c.rotulo} inicial={item[c.nome]} pasta={c.pasta} ajuda={c.ajuda} aspecto={c.aspecto} redondo={c.redondo} />;
         }
         if (c.tipo === "marcar") {
           return (

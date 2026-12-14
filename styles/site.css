@@ -665,6 +665,9 @@ a {
 
 .destaques-janela {
     overflow: hidden;
+    touch-action: pan-y; /* deixa rolar a página para baixo, e o arrasto para o lado passa o destaque */
+    cursor: grab;
+    user-select: none;
     padding: 12px 20px 32px;
     margin: -12px -20px -32px;
 }
@@ -684,57 +687,9 @@ a {
     max-width: none;
 }
 
-.destaques-controles {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 28px;
-}
 
-.destaques-seta,
-.destaques-pausa {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: transparent;
-    color: #ffffff;
-    font-size: 26px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background 0.3s, color 0.3s;
-}
-
-.destaques-pausa {
-    font-size: 11px;
-    margin-left: auto;
-}
-
-.destaques-seta:hover,
-.destaques-pausa:hover {
-    background: #ffffff;
-    color: var(--marinho);
-}
-
-.destaques-pontos {
-    display: flex;
-    gap: 8px;
-}
-
-.destaques-pontos button {
-    width: 10px;
-    height: 10px;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.35);
-    cursor: pointer;
-    transition: width 0.4s var(--suave), background 0.4s;
-}
-
-.destaques-pontos button.ativo {
-    width: 34px;
-    background: #ffffff;
+.destaques-janela img {
+    -webkit-user-drag: none;
 }
 
 /* EQUIPE */

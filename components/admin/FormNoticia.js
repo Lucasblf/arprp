@@ -37,6 +37,7 @@ export default function FormNoticia({ noticia = {} }) {
           rotulo="Foto do cartão"
           inicial={noticia.capa_url}
           pasta="capas"
+          aspecto={16 / 10}
           ajuda="Aparece no cartão da página inicial. Foto deitada (horizontal) fica melhor."
         />
         <div className="campo">
