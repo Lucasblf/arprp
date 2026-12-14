@@ -28,6 +28,14 @@ export function FormNovoUsuario() {
         <Campo id="email" rotulo="E-mail" tipo="email" auto="off" valor={estado?.email} />
         <Campo id="senha" rotulo="Senha" ajuda="Pelo menos 8 caracteres. Passe para a pessoa pessoalmente, não por mensagem." />
         <Campo id="repetir" rotulo="Repita a senha" />
+        <div className="campo campo-inteiro">
+          <label htmlFor="papel">Tipo de conta</label>
+          <select id="papel" name="papel" defaultValue="editor">
+            <option value="editor">Editor: cria e edita; para apagar ou voltar backup, pede aprovação</option>
+            <option value="master">Master: aprova pedidos e cuida dos usuários</option>
+          </select>
+          <small>Para o Peter e a equipe, use Editor.</small>
+        </div>
       </div>
       <div className="acoes">
         <button className="botao" disabled={enviando}>{enviando ? "Criando…" : "+ Criar usuário"}</button>

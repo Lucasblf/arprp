@@ -27,7 +27,7 @@ export default async function Backups({ searchParams }) {
           <p className="ajuda">
             Todo dia, de madrugada (por volta das 3h), o painel guarda uma cópia de todo o conteúdo do
             site. Se alguém fizer algo errado, escolha o backup de antes do erro e clique em “Usar este
-            backup”. Ficam guardados os backups dos últimos 30 dias.
+            backup”. Ficam guardados os backups dos últimos 30 dias. Contas editor só pedem a volta; quem aprova é a conta master.
           </p>
         </div>
         <form action={fazerBackup}>

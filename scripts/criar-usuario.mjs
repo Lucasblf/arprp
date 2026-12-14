@@ -30,6 +30,7 @@ const perguntar = (texto, esconder = false) =>
 console.log("\n=== Novo usuário do painel da ARPA-RP ===\n");
 const nome = await perguntar("Nome: ");
 const email = (await perguntar("E-mail: ")).toLowerCase();
+const master = /^s/i.test(await perguntar("Conta MASTER? Ela aprova pedidos e cuida dos usuários (s/n): "));
 const senha = await perguntar("Senha (mínimo 8 caracteres): ", true);
 const repetir = await perguntar("Repita a senha: ", true);
 rl.close();
@@ -47,5 +48,5 @@ if ((await sql`SELECT 1 FROM usuarios WHERE email = ${email}`).length) {
   process.exit(1);
 }
 
-await sql`INSERT INTO usuarios (nome, email, senha_hash) VALUES (${nome}, ${email}, ${await bcrypt.hash(senha, 12)})`;
-console.log(`\nPronto! Usuário "${nome}" criado. Entre em /admin com o e-mail ${email} e a senha que você escolheu.\n`);
+await sql`INSERT INTO usuarios (nome, email, senha_hash, papel) VALUES (${nome}, ${email}, ${await bcrypt.hash(senha, 12)}, ${master ? "master" : "editor"})`;
+console.log(`\nPronto! Usuário "${nome}" criado como ${master ? "MASTER" : "EDITOR"}. Entre em /admin com o e-mail ${email} e a senha que você escolheu.\n`);

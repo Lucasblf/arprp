@@ -5,6 +5,10 @@ const MENSAGENS = {
   excluido: "Excluído.",
   foto: "Fotos atualizadas.",
   backup: "Backup feito! Ele já aparece no topo da lista.",
+  pedido: "Pedido enviado! Isso só acontece depois que a conta master aprovar. Acompanhe em “Pedidos”.",
+  aprovado: "Pedido aprovado e feito. O site já foi atualizado.",
+  recusado: "Pedido recusado. Nada foi mudado.",
+  "so-master": "Só a conta master pode fazer isso.",
   voltou: "Pronto, o site voltou a ser como era no backup. (O jeito de antes foi guardado no backup “Antes de voltar”, caso queira desfazer.)",
 };
 

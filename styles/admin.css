@@ -683,6 +683,66 @@ details[open] .editar-resumo {
     background: #eaf0fb;
 }
 
+/* MASTER / EDITOR E PEDIDOS */
+.contador {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    margin-left: 8px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #081a5e;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.papel {
+    display: block;
+    width: fit-content;
+    margin: 6px auto 0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    background: #2a4396;
+    color: #d1deff;
+}
+
+.papel-master {
+    background: #f59e0b;
+    color: #081a5e;
+}
+
+.acoes-pedido {
+    display: flex;
+    gap: 8px;
+}
+
+.etiqueta-aguardando {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.etiqueta-papel {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-left: 6px;
+    background: #eaf0fb;
+    color: #081a5e;
+    vertical-align: middle;
+}
+
+.etiqueta-papel.master {
+    background: #fde68a;
+    color: #92400e;
+}
+
 /* BACKUPS */
 .etiqueta-recente {
     background: #e3f6e8;

@@ -100,6 +100,22 @@ CREATE TABLE IF NOT EXISTS backups (
 );
 CREATE INDEX IF NOT EXISTS backups_data_idx ON backups (criado_em DESC);
 
+-- TIPO DE CONTA: "master" aprova as coisas importantes; "editor" cria e edita, e PEDE para apagar ou voltar backup
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS papel TEXT NOT NULL DEFAULT 'editor';
+
+-- PEDIDOS que esperam a aprovação da conta master (apagar algo ou usar um backup)
+CREATE TABLE IF NOT EXISTS pedidos (
+  id           SERIAL PRIMARY KEY,
+  tipo         TEXT NOT NULL,                  -- excluir ou usar_backup
+  dados        JSONB NOT NULL,                 -- o que fazer (tabela e id, ou backup e parte)
+  descricao    TEXT NOT NULL,                  -- frase para o master ler
+  pedido_por   TEXT,
+  criado_em    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  status       TEXT NOT NULL DEFAULT 'pendente', -- pendente, aprovado ou recusado
+  decidido_por TEXT,
+  decidido_em  TIMESTAMPTZ
+);
+
 -- Proteção contra quem tenta adivinhar a senha: conta os erros e bloqueia por um tempo
 ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS falhas INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS bloqueado_ate TIMESTAMPTZ;
