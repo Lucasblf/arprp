@@ -109,5 +109,5 @@ export const textos = [
   ["endereco_rua", "Rua Três Lagoas, 722 — esquina com Rua Nova Granada", "Endereço: rua"],
   ["endereco_bairro", "Bairro Eldorado · São José do Rio Preto — SP", "Endereço: bairro e cidade"],
   ["mapa_link", "https://www.google.com/maps/embed?pb=!4v1794437292849!6m8!1m7!1sqsPSdL8BQTktlweswlVt3Q!2m2!1d-20.78606334865074!2d-49.39975207491702!3f42.84355793179989!4f-8.03021691780674!5f0.7820865974627469", "Link do mapa (Google Maps, incorporar)"],
-  ["whatsapp_link", "https://wa.me/5517996532933?text=Quero%20me%20inscrever", "Link do WhatsApp da inscrição"],
+  ["whatsapp_link", "https://wa.me/5517981642563?text=Ol%C3%A1%2C%20tudo%20bem%2C%20entrei%20pelo%20site%20da%20arpa", "Link do WhatsApp da inscrição"],
 ];

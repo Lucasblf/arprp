@@ -5,8 +5,8 @@ import Aviso from "@/components/admin/Aviso";
 
 const campos = [
   { nome: "nome", rotulo: "Nome", obrigatorio: true, exemplo: "grupomacali", ajuda: "Do jeito que deve aparecer na faixa." },
-  { nome: "link", rotulo: "Link (opcional)", exemplo: "https://www.instagram.com/grupomacali/", ajuda: "Guardado para uso futuro." },
-  { nome: "logo_url", rotulo: "Logo (opcional)", tipo: "foto", pasta: "patrocinadores", ajuda: "Guardado para uso futuro; hoje a faixa mostra a primeira letra." },
+  { nome: "link", rotulo: "Link (opcional)", exemplo: "https://www.instagram.com/grupomacali/", ajuda: "Para onde leva o cartão na página de patrocinadores. Vazio: usa o Instagram com o nome cadastrado." },
+  { nome: "logo_url", rotulo: "Foto de perfil (opcional)", tipo: "foto", pasta: "patrocinadores", ajuda: "Aparece no círculo. Sem foto, o círculo mostra a primeira letra do nome." },
 ];
 
 export default async function Patrocinadores({ searchParams }) {

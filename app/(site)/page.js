@@ -4,6 +4,7 @@ import Hero from "@/components/site/Hero";
 import { Revelar, Escalonar, Item } from "@/components/site/Animacoes";
 import { Inscricao, Rodape } from "@/components/site/Partes";
 import CartaoNoticia from "@/components/site/CartaoNoticia";
+import { CirculoApoiador } from "@/components/site/Apoiador";
 import CarrosselDestaques from "@/components/site/CarrosselDestaques";
 import { foto } from "@/lib/fotos";
 import { buscarDestaques, buscarConquistas, buscarDiretoria, buscarPatrocinadores, buscarTextos } from "@/lib/db";
@@ -128,6 +129,11 @@ export default async function Inicio() {
                   }))}
                 />
               </Revelar>
+              <Revelar className="ver-todas">
+                <a className="botao botao-claro" href="/destaques">
+                  Ver todos os destaques <span aria-hidden="true">→</span>
+                </a>
+              </Revelar>
             </div>
           </section>
         )}
@@ -161,13 +167,18 @@ export default async function Inicio() {
                 <div className="faixa-grupo" key={String(copia)} aria-hidden={copia ? "true" : undefined}>
                   {apoiadores.map((a) => (
                     <span className="apoiador" key={a.id}>
-                      <span className="apoiador-letra">{a.nome[0].toUpperCase()}</span>
+                      <CirculoApoiador a={a} />
                       {a.nome}
                     </span>
                   ))}
                 </div>
               ))}
             </div>
+          </Revelar>
+          <Revelar className="ver-todas conteudo">
+            <a className="botao" href="/patrocinadores">
+              Conheça todos os patrocinadores <span aria-hidden="true">→</span>
+            </a>
           </Revelar>
         </section>
 

@@ -10,6 +10,9 @@ export default async function sitemap() {
   return [
     { url: `${SITE}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE}/noticias`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE}/destaques`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE}/patrocinadores`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/privacidade`, changeFrequency: "yearly", priority: 0.3 },
     ...noticias.map((n) => ({
       url: `${SITE}/noticias/${n.slug}`,
       lastModified: n.atualizada_em,

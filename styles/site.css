@@ -1319,6 +1319,172 @@ a {
     margin-top: 28px;
 }
 
+/* TODOS OS DESTAQUES (cartões em grade) */
+.grade-conquistas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.conquista {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: var(--raio);
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(8, 26, 94, 0.05);
+    transition: transform 0.5s var(--suave), box-shadow 0.5s;
+}
+
+.conquista:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--sombra);
+}
+
+.conquista-foto {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.conquista-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.9s var(--suave);
+}
+
+.conquista:hover .conquista-foto img {
+    transform: scale(1.06);
+}
+
+.conquista-texto {
+    padding: 24px 24px 28px;
+}
+
+.conquista-texto h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--marinho);
+    margin-bottom: 10px;
+}
+
+.conquista-texto p:not(.etiqueta) {
+    font-size: 14px;
+    color: var(--cinza);
+}
+
+/* FOTO DO PATROCINADOR NO CÍRCULO */
+.apoiador-foto {
+    object-fit: cover;
+    background: #ffffff;
+}
+
+/* PÁGINA DOS PATROCINADORES */
+.grade-apoiadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.apoiador-cartao > a,
+.apoiador-cartao > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    padding: 30px 18px 24px;
+    background: #ffffff;
+    border-radius: var(--raio);
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(8, 26, 94, 0.05);
+    transition: transform 0.5s var(--suave), box-shadow 0.5s;
+}
+
+.apoiador-cartao > a:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--sombra);
+}
+
+.apoiador-circulo-grande {
+    display: grid;
+    place-items: center;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--marinho);
+    color: #ffffff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px var(--gelo);
+}
+
+.apoiador-cartao strong {
+    font-size: 15px;
+    color: var(--marinho);
+    word-break: break-word;
+}
+
+.apoiador-ver {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--azul);
+}
+
+/* chamada "Quer apoiar a ARPA?" */
+.apoie {
+    margin-top: 64px;
+    padding: 48px;
+    border-radius: var(--raio);
+    background: var(--marinho);
+    color: #ffffff;
+    text-align: center;
+}
+
+.apoie h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.apoie p {
+    color: #d6e0ff;
+    margin-bottom: 26px;
+}
+
+.apoie .botao {
+    background: #ffffff;
+    color: var(--marinho);
+}
+
+/* LINKS DO RODAPÉ */
+.rodape-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+.rodape-links a {
+    color: #c9d4f5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rodape-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
 /* PÁGINA NÃO ENCONTRADA */
 .nao-encontrada {
     min-height: 82svh;
@@ -1395,7 +1561,8 @@ button:focus-visible {
     }
 
 
-    .grade-cartoes {
+    .grade-cartoes,
+    .grade-conquistas {
         grid-template-columns: 1fr 1fr;
     }
 
@@ -1448,8 +1615,24 @@ button:focus-visible {
 
 
     .turmas,
-    .grade-cartoes {
+    .grade-cartoes,
+    .grade-conquistas {
         grid-template-columns: 1fr;
+    }
+
+    .grade-apoiadores {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .apoiador-circulo-grande {
+        width: 84px;
+        height: 84px;
+        font-size: 38px;
+    }
+
+    .apoie {
+        padding: 36px 22px;
     }
 
     .cabecalho-secao {

@@ -33,6 +33,12 @@ export function Rodape() {
             <span>Associação Riopretense Pró Atletismo</span>
           </div>
         </div>
+        <nav className="rodape-links" aria-label="Páginas do site">
+          <a href="/noticias">Novidades</a>
+          <a href="/destaques">Destaques</a>
+          <a href="/patrocinadores">Patrocinadores</a>
+          <a href="/privacidade">Privacidade (LGPD)</a>
+        </nav>
         <a className="rodape-insta" href="https://www.instagram.com/arpa.rp/" target="_blank" rel="noopener">
           <img src="/img/instagram.png" alt="" width="20" height="20" /> @arpa.rp
         </a>

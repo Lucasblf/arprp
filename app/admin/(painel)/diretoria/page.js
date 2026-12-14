@@ -17,8 +17,8 @@ export default async function Diretoria({ searchParams }) {
     <>
       <h1>Diretoria e equipe</h1>
       <p className="ajuda">
-        Pessoas do carrossel “Diretoria e equipe”, na ordem em que aparecem. O carrossel comporta até 9
-        pessoas.
+        Pessoas da seção “Diretoria e equipe”, na ordem em que aparecem. Pode cadastrar quantas quiser;
+        no celular elas viram uma fileira que se arrasta para o lado.
       </p>
       <Aviso ok={ok} />
       <Cadastro

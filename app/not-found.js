@@ -8,7 +8,7 @@ import { buscarTextos } from "@/lib/db";
 export const metadata = { title: "Página não encontrada | ARPA" };
 
 export default async function NaoEncontrada() {
-  let whatsapp = "https://wa.me/5517996532933?text=Quero%20me%20inscrever";
+  let whatsapp = "https://wa.me/5517981642563?text=Ol%C3%A1%2C%20tudo%20bem%2C%20entrei%20pelo%20site%20da%20arpa";
   try {
     whatsapp = (await buscarTextos()).whatsapp_link || whatsapp;
   } catch {
