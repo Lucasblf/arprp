@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do site da ARPA</title>
+<style>
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; color: #242c4a; background: #eaf0fb; margin: 0; line-height: 1.65; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 24px 80px; }
+  header { background: #081a5e; color: #fff; padding: 48px 24px; }
+  header div { max-width: 880px; margin: 0 auto; }
+  header h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: .5px; }
+  header p { margin: 0; color: #bdd0ff; }
+  h2 { color: #081a5e; font-size: 26px; margin: 48px 0 12px; padding-top: 8px; border-top: 3px solid #1a3ad6; }
+  h3 { color: #1a3ad6; font-size: 18px; margin: 28px 0 8px; }
+  section, .caixa { background: #fff; border-radius: 12px; padding: 4px 24px 20px; box-shadow: 0 2px 12px rgba(6,28,92,.06); }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f5; vertical-align: top; }
+  th { background: #f4f7fd; color: #081a5e; }
+  code { background: #f1f4fb; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+  pre { background: #05103a; color: #e3e9ff; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; }
+  .alerta { background: #fff7e6; border-left: 4px solid #f59e0b; padding: 10px 16px; border-radius: 6px; }
+  .ok { background: #e3f6e8; border-left: 4px solid #22a052; padding: 10px 16px; border-radius: 6px; }
+  nav ol { columns: 2; }
+  a { color: #1a3ad6; }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Manual do site da ARPA</h1>
+  <p>Tudo para cuidar do site e do painel, mesmo sem ajuda de ninguém. Leia com calma; está em linguagem simples.</p>
+</div></header>
+<main>
+
+<nav class="caixa">
+  <h3>Índice</h3>
+  <ol>
+    <li><a href="#resumo">Resumo rápido</a></li>
+    <li><a href="#pecas">As peças do sistema</a></li>
+    <li><a href="#painel">Usar o painel no dia a dia</a></li>
+    <li><a href="#contas">Contas, master e senhas</a></li>
+    <li><a href="#codigo">Mudar o código sem ajuda</a></li>
+    <li><a href="#segredos">Senhas e chaves secretas</a></li>
+    <li><a href="#emergencia">Plano de emergência</a></li>
+    <li><a href="#rotina">Rotina para ficar tranquilo</a></li>
+    <li><a href="#comandos">Comandos úteis</a></li>
+    <li><a href="#seguranca">Como o site se protege</a></li>
+    <li><a href="#programador">Para um programador que for ajudar</a></li>
+  </ol>
+</nav>
+
+<h2 id="resumo">1. Resumo rápido</h2>
+<section>
+  <table>
+    <tr><th>O quê</th><th>Onde</th></tr>
+    <tr><td>Site</td><td><a href="https://arparp.vercel.app">https://arparp.vercel.app</a></td></tr>
+    <tr><td>Painel (para atualizar o site)</td><td><a href="https://arparp.vercel.app/admin">https://arparp.vercel.app/admin</a></td></tr>
+    <tr><td>Código no GitHub</td><td><a href="https://github.com/Lucasblf/arprp">github.com/Lucasblf/arprp</a> (conta do Lucas)</td></tr>
+    <tr><td>Hospedagem, banco e fotos</td><td><a href="https://vercel.com">vercel.com</a> → projeto <strong>arprp</strong> (conta do Lucas)</td></tr>
+    <tr><td>Pasta no computador do Lucas</td><td><code>D:\fatec\arprp-painel</code></td></tr>
+    <tr><td>Site antigo da faculdade (guardado)</td><td><a href="https://arparp-fatec.vercel.app">https://arparp-fatec.vercel.app</a></td></tr>
+  </table>
+  <p class="ok"><strong>O mais importante:</strong> para mudar notícias, fotos, destaques, diretoria, patrocinadores, horários e textos, <strong>não precisa mexer em código</strong>. Tudo é feito pelo painel.</p>
+</section>
+
+<h2 id="pecas">2. As peças do sistema (o que é cada coisa)</h2>
+<section>
+  <p>Pense numa loja: o <strong>código</strong> é a planta da loja, a <strong>hospedagem</strong> é o prédio, o <strong>banco de dados</strong> é o caderno onde ficam anotados os produtos e o <strong>armazenamento de fotos</strong> é o depósito das imagens.</p>
+  <table>
+    <tr><th>Peça</th><th>Serviço</th><th>Para que serve</th></tr>
+    <tr><td>Código</td><td>GitHub</td><td>Guarda o site e o painel. Cada vez que o código muda no GitHub, a Vercel publica sozinha.</td></tr>
+    <tr><td>Hospedagem</td><td>Vercel (plano grátis)</td><td>Deixa o site no ar, em São Paulo. Também faz o backup automático todo dia às 3h.</td></tr>
+    <tr><td>Banco de dados</td><td>Neon (PostgreSQL), criado pela aba <em>Storage</em> da Vercel</td><td>Guarda notícias, destaques, diretoria, patrocinadores, textos, usuários, backups e pedidos.</td></tr>
+    <tr><td>Fotos</td><td>Vercel Blob (aba <em>Storage</em> da Vercel)</td><td>Guarda as fotos enviadas pelo painel. As fotos antigas do site ficam dentro do código (<code>public/img</code>).</td></tr>
+  </table>
+  <p>Tudo isso é <strong>gratuito</strong> dentro dos limites. Se algum limite estourar, o serviço é pausado (não chega conta). Plano pago da Vercel, se um dia precisar: cerca de US$ 20 por mês.</p>
+</section>
+
+<h2 id="painel">3. Usar o painel no dia a dia</h2>
+<section>
+  <h3>Entrar</h3>
+  <p>Abra <a href="https://arparp.vercel.app/admin">arparp.vercel.app/admin</a> e use seu e-mail e senha. O login dura 7 dias. Depois de 5 senhas erradas seguidas, a conta fica bloqueada por 15 minutos.</p>
+  <h3>O que tem no menu</h3>
+  <table>
+    <tr><th>Tela</th><th>Para que serve</th></tr>
+    <tr><td>Notícias</td><td>Criar, editar, esconder e apagar notícias, com várias fotos. Cada notícia ganha a própria página.</td></tr>
+    <tr><td>Notícias na página inicial</td><td>Escolher quais 3 notícias aparecem em NOVIDADES.</td></tr>
+    <tr><td>Conquistas</td><td>Os destaques (medalhas etc.). Com 2 ou mais, viram um carrossel que passa sozinho.</td></tr>
+    <tr><td>Diretoria e equipe</td><td>Pessoas com foto, nome e função.</td></tr>
+    <tr><td>Patrocinadores</td><td>Nome, link e foto de perfil (aparece no círculo).</td></tr>
+    <tr><td>Textos e horários</td><td>Horários, idades, endereço, mapa e WhatsApp.</td></tr>
+    <tr><td>Backups</td><td>Cópias diárias dos últimos 30 dias, com botão para voltar.</td></tr>
+    <tr><td>Pedidos</td><td>Pedidos de exclusão e de backup que esperam a conta master.</td></tr>
+    <tr><td>Usuários e senha</td><td>Trocar a própria senha. A conta master também cria e remove acessos.</td></tr>
+  </table>
+  <h3>Fotos</h3>
+  <p>Ao escolher uma foto, abre o <strong>editor</strong>: arraste para posicionar, use o zoom e escolha <strong>Cortar e usar</strong> ou <strong>Usar foto inteira</strong> (não corta nada). A moldura já vem no formato certo de cada lugar. Fotos já salvas têm o botão <strong>✂ Ajustar</strong>. O site diminui e otimiza as fotos sozinho.</p>
+  <h3>Quanto tempo para aparecer no site?</h3>
+  <p>Salvou pelo painel no ar: aparece <strong>na hora</strong>. Mudança feita direto no banco ou por um computador local: até 1 minuto.</p>
+</section>
+
+<h2 id="contas">4. Contas, master e senhas</h2>
+<section>
+  <table>
+    <tr><th></th><th>Conta EDITOR (Peter e equipe)</th><th>Conta MASTER (Lucas)</th></tr>
+    <tr><td>Criar e editar tudo</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Apagar notícia, conquista, pessoa ou patrocinador</td><td>📨 pede</td><td>✅ apaga e aprova pedidos</td></tr>
+    <tr><td>Voltar um backup</td><td>📨 pede</td><td>✅ volta e aprova pedidos</td></tr>
+    <tr><td>Criar, remover usuários</td><td>❌</td><td>✅</td></tr>
+  </table>
+  <p>Quando um editor pede algo, aparece uma bolinha laranja com o número de pedidos no menu <strong>Pedidos</strong> do master. O master clica em <strong>Aprovar</strong> ou <strong>Recusar</strong>. Fica tudo registrado (quem pediu, quem decidiu e quando). O sistema nunca deixa ficar sem nenhuma conta master.</p>
+  <h3>Criar uma conta</h3>
+  <p>Pelo painel (conta master): <em>Usuários e senha → Dar acesso a outra pessoa</em>. Ou pelo terminal, na pasta do projeto: <code>npm.cmd run criar-usuario</code> (pergunta se é master).</p>
+  <h3>Esqueci a senha</h3>
+  <p>No computador com o projeto: <code>npm.cmd run trocar-senha</code>. Ele lista os usuários, pede a senha nova (sem mostrar na tela) e tira o bloqueio. Se não tiver o computador, outra conta master pode remover e criar de novo o acesso.</p>
+  <p class="alerta"><strong>Guarde a senha da conta master num lugar seguro</strong> (gerenciador de senhas ou papel guardado em casa). Use a conta master só para aprovar e cuidar de usuários; no dia a dia, use uma conta editor.</p>
+</section>
+
+<h2 id="codigo">5. Mudar o código sem ajuda (passo a passo)</h2>
+<section>
+  <p>Só é preciso para mudar o <strong>visual</strong> ou criar coisas novas. Conteúdo se muda pelo painel.</p>
+  <h3>Preparar um computador (uma vez só)</h3>
+  <ol>
+    <li>Instale o <strong>Node.js</strong> (versão LTS) em <a href="https://nodejs.org">nodejs.org</a>, o <strong>Git</strong> em <a href="https://git-scm.com">git-scm.com</a> e o <strong>VS Code</strong> em <a href="https://code.visualstudio.com">code.visualstudio.com</a>.</li>
+    <li>Baixe o código e entre na pasta:
+<pre>git clone https://github.com/Lucasblf/arprp.git D:\arprp
+cd D:\arprp
+npm.cmd install</pre></li>
+    <li>Pegue as chaves secretas da Vercel (vai abrir o navegador para você entrar na sua conta):
+<pre>npx vercel login
+npx vercel link --project arprp
+npx vercel env pull .env.local --yes</pre></li>
+  </ol>
+  <p>Sem acesso ao GitHub? Use o <code>codigo-fonte.zip</code> deste kit no lugar do passo 2.</p>
+  <h3>Trabalhar</h3>
+<pre>npm.cmd run dev          (abre o site em http://localhost:3000)
+                         (edite os arquivos no VS Code; a página atualiza sozinha)
+git add .
+git commit -m "o que eu mudei"
+git push                 (a Vercel publica sozinha em 1 a 2 minutos)</pre>
+  <p>No Windows, use sempre <code>npm.cmd</code> em vez de <code>npm</code> (o PowerShell bloqueia o <code>npm</code> comum).</p>
+  <h3>Onde fica cada coisa no código</h3>
+  <table>
+    <tr><th>Pasta / arquivo</th><th>O que tem</th></tr>
+    <tr><td><code>app/(site)/</code></td><td>As páginas do site: <code>page.js</code> (início), <code>noticias/</code>, <code>destaques/</code>, <code>patrocinadores/</code>, <code>privacidade/</code></td></tr>
+    <tr><td><code>app/admin/</code></td><td>O painel. <code>acoes.js</code> = tudo o que grava no banco</td></tr>
+    <tr><td><code>components/site/</code></td><td>Peças do site (topo, abertura, carrosséis, rodapé)</td></tr>
+    <tr><td><code>components/admin/</code></td><td>Peças do painel (formulários, editor de foto, editor de texto)</td></tr>
+    <tr><td><code>styles/site.css</code> e <code>styles/admin.css</code></td><td>O visual do site e do painel (cores, tamanhos, animações)</td></tr>
+    <tr><td><code>lib/</code></td><td>Banco (<code>db.js</code>), login (<code>auth.js</code>, <code>sessao.js</code>), backups, fotos</td></tr>
+    <tr><td><code>db/tabelas.sql</code></td><td>A estrutura do banco</td></tr>
+    <tr><td><code>scripts/</code></td><td>Comandos de manutenção (criar usuário, trocar senha, kit, importar)</td></tr>
+    <tr><td><code>public/img/</code></td><td>Fotos fixas do site (as versões leves ficam em <code>public/img/web/</code>)</td></tr>
+    <tr><td><code>CLAUDE.md</code> (só no computador do Lucas)</td><td>O histórico completo do projeto e das decisões</td></tr>
+  </table>
+</section>
+
+<h2 id="segredos">6. Senhas e chaves secretas</h2>
+<section>
+  <p class="alerta">As chaves secretas <strong>não estão neste kit, de propósito</strong>: se o kit se perder, ninguém consegue usar o banco nem o painel. Elas ficam na Vercel: <em>projeto arprp → Settings → Environment Variables</em>, e no arquivo <code>.env.local</code> do computador (que nunca vai para o GitHub).</p>
+  <table>
+    <tr><th>Nome</th><th>Para que serve</th></tr>
+    <tr><td><code>DATABASE_URL</code> (e outras <code>DATABASE_*</code>)</td><td>Endereço e senha do banco Neon (criadas sozinhas pela Vercel)</td></tr>
+    <tr><td><code>BLOB_READ_WRITE_TOKEN</code> (e <code>BLOB_*</code>)</td><td>Permissão para enviar e apagar fotos</td></tr>
+    <tr><td><code>SESSION_SECRET</code></td><td>Assina o login do painel. Se trocar, todo mundo precisa entrar de novo</td></tr>
+    <tr><td><code>CRON_SECRET</code></td><td>Senha do backup automático da madrugada</td></tr>
+    <tr><td><code>SITE_URL</code></td><td>Endereço oficial do site (trocar quando tiver o domínio .com.br)</td></tr>
+  </table>
+  <p>Proteja com <strong>verificação em duas etapas (2FA)</strong>: a conta do GitHub, a conta da Vercel e o e-mail delas. Quem entra nelas controla o site.</p>
+</section>
+
+<h2 id="emergencia">7. Plano de emergência</h2>
+<section>
+  <h3>"Alguém apagou ou estragou o conteúdo"</h3>
+  <p>Painel → <strong>Backups</strong> → escolha um backup de antes do erro → <strong>Usar este backup</strong> (dá para voltar o site inteiro ou só uma parte). Ficam 30 dias de backups.</p>
+  <h3>"Preciso de algo de mais de 30 dias atrás"</h3>
+  <p>Use um kit antigo: o arquivo <code>banco/conteudo.json</code> tem tudo como estava no dia do kit. Um programador consegue copiar de lá o que precisar.</p>
+  <h3>"O banco sumiu ou preciso começar em outro lugar"</h3>
+  <ol>
+    <li>Crie um banco novo (Vercel → projeto → <em>Storage → Create → Neon</em>) e baixe as chaves (<code>npx vercel env pull .env.local --yes</code>).</li>
+    <li>Coloque o conteúdo do kit de volta: <code>npm.cmd run importar -- caminho\do\kit\banco\conteudo.json</code></li>
+    <li>Crie a conta master: <code>npm.cmd run criar-usuario</code></li>
+  </ol>
+  <h3>"As fotos do painel sumiram"</h3>
+  <p>Todas estão no kit, na pasta <code>fotos/</code>, e o arquivo <code>fotos/mapa.json</code> diz qual endereço antigo corresponde a qual arquivo. Crie um armazenamento novo (Vercel → Storage → Blob, acesso <strong>Public</strong>) e reenvie as fotos pelo painel (ou peça a um programador para reenviar e trocar os endereços no banco usando o mapa).</p>
+  <h3>"Perdi o acesso ao GitHub ou à Vercel"</h3>
+  <p>O <code>codigo-fonte.zip</code> do kit tem o site inteiro. Dá para criar uma conta nova no GitHub, subir o código, criar um projeto novo na Vercel ligado a ele (<em>Add New → Project</em>, framework Next.js), criar banco e fotos pela aba Storage e seguir os passos acima. Um programador com experiência em Next.js faz isso em poucas horas.</p>
+</section>
+
+<h2 id="rotina">8. Rotina para ficar tranquilo</h2>
+<section>
+  <ul>
+    <li><strong>Uma vez por mês:</strong> rode <code>npm.cmd run kit</code> e guarde o ZIP no Google Drive e num pendrive.</li>
+    <li>Use uma conta <strong>editor</strong> no dia a dia e a <strong>master</strong> só para aprovar e cuidar de usuários.</li>
+    <li>Quando alguém sair da equipe, tire o acesso dela na hora (Usuários e senha → Tirar acesso).</li>
+    <li>De vez em quando, abra a tela <strong>Backups</strong> e veja se o backup das 3h está aparecendo todo dia.</li>
+    <li>Fique de olho nos e-mails da Vercel avisando de limites do plano grátis.</li>
+  </ul>
+</section>
+
+<h2 id="comandos">9. Comandos úteis (na pasta do projeto)</h2>
+<section>
+  <table>
+    <tr><th>Comando</th><th>O que faz</th></tr>
+    <tr><td><code>npm.cmd run dev</code></td><td>Abre o site no seu computador para testar (http://localhost:3000)</td></tr>
+    <tr><td><code>npm.cmd run criar-usuario</code></td><td>Cria uma conta do painel (pergunta se é master)</td></tr>
+    <tr><td><code>npm.cmd run trocar-senha</code></td><td>Troca a senha de alguém e tira o bloqueio</td></tr>
+    <tr><td><code>npm.cmd run kit</code></td><td>Gera um kit novo (como este), com tudo atualizado</td></tr>
+    <tr><td><code>npm.cmd run banco</code></td><td>Cria as tabelas que faltarem (não apaga nada)</td></tr>
+    <tr><td><code>npm.cmd run importar -- arquivo.json</code></td><td>Coloca o conteúdo de um kit num banco vazio</td></tr>
+    <tr><td><code>npx vercel env pull .env.local --yes</code></td><td>Baixa as chaves secretas da Vercel</td></tr>
+  </table>
+</section>
+
+<h2 id="seguranca">10. Como o site se protege</h2>
+<section>
+  <ul>
+    <li><strong>Senhas embaralhadas (bcrypt):</strong> nem quem vê o banco consegue ler as senhas.</li>
+    <li><strong>Login assinado:</strong> o "crachá" do login é assinado com uma chave secreta; não dá para falsificar. Quem é apagado perde o acesso na hora.</li>
+    <li><strong>Contra chute de senha:</strong> 5 erros seguidos bloqueiam a conta por 15 minutos.</li>
+    <li><strong>Contra "injeção" no banco (SQL injection):</strong> o que alguém digita nunca vira comando; vai sempre separado, como dado.</li>
+    <li><strong>Contra código malicioso no texto das notícias (XSS):</strong> o texto passa por um filtro que só deixa título, negrito, lista e link.</li>
+    <li><strong>O site público não tem formulário nem login:</strong> visitantes não conseguem enviar nada para o banco.</li>
+    <li><strong>Conta master:</strong> mesmo que a senha de um editor vaze, ele não consegue apagar nem voltar backups sem aprovação.</li>
+    <li><strong>Backups diários</strong> para desfazer qualquer estrago, e este kit para o pior caso.</li>
+  </ul>
+  <p>O ponto mais fraco costuma ser <strong>gente</strong>, não o código: senhas fracas, senha mandada por WhatsApp, e-mail sem 2FA. Cuide disso.</p>
+</section>
+
+<h2 id="programador">11. Para um programador que for ajudar</h2>
+<section>
+  <ul>
+    <li><strong>Tecnologias:</strong> Next.js 16 (App Router, JavaScript), React 19, PostgreSQL na Neon (<code>@neondatabase/serverless</code>), Vercel Blob (upload direto do navegador), <code>bcryptjs</code> + <code>jose</code> (login), <code>motion</code> (animações), <code>react-easy-crop</code> (editor de foto), <code>sanitize-html</code> (texto das notícias).</li>
+    <li><strong>Páginas públicas</strong> são estáticas com ISR (<code>revalidate = 60</code>); o painel chama <code>revalidatePath</code> ao salvar.</li>
+    <li><strong>Proteção do painel:</strong> <code>proxy.js</code> (confere a assinatura do cookie) + <code>lib/auth.js</code> (confere no banco; <code>exigirAdmin</code>/<code>exigirMaster</code>). Toda server action chama uma delas.</li>
+    <li><strong>Backups:</strong> <code>lib/backup.js</code> (snapshot JSONB de todas as tabelas de conteúdo), cron da Vercel às 06:00 UTC chamando <code>/api/backup-diario</code> com <code>CRON_SECRET</code>.</li>
+    <li><strong>Pedidos:</strong> tabela <code>pedidos</code>; editores criam, <code>decidirPedido</code> (master) executa.</li>
+    <li>O arquivo <code>CLAUDE.md</code> (no computador do Lucas) e o <code>README.md</code> do repositório explicam as decisões do projeto.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
