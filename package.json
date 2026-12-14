@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "banco": "node --env-file=.env.local scripts/criar-banco.mjs",
-    "criar-usuario": "node --env-file=.env.local scripts/criar-usuario.mjs"
+    "criar-usuario": "node --env-file=.env.local scripts/criar-usuario.mjs",
+    "trocar-senha": "node --env-file=.env.local scripts/trocar-senha.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
