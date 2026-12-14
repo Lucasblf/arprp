@@ -19,7 +19,7 @@ rl._writeToOutput = (texto) => {
 };
 const perguntar = (texto, esconder = false) =>
   new Promise((ok) => {
-    rl.output.write(texto);
+    console.log(texto); // a pergunta numa linha só dela (alguns terminais não mostram linha pela metade)
     escondido = esconder;
     rl.question("", (resposta) => {
       escondido = false;

@@ -19,7 +19,7 @@ rl._writeToOutput = (texto) => {
 };
 const perguntar = (texto, esconder = false) =>
   new Promise((ok) => {
-    rl.output.write(texto);
+    console.log(texto); // a pergunta numa linha só dela (alguns terminais não mostram linha pela metade)
     escondido = esconder;
     rl.question("", (resposta) => {
       escondido = false;
@@ -27,7 +27,7 @@ const perguntar = (texto, esconder = false) =>
     });
   });
 
-console.log("\n=== Novo usuário do painel da ARPA-RP ===\n");
+console.log("\n=== Novo usuário do painel da ARPA ===\n");
 const nome = await perguntar("Nome: ");
 const email = (await perguntar("E-mail: ")).toLowerCase();
 const master = /^s/i.test(await perguntar("Conta MASTER? Ela aprova pedidos e cuida dos usuários (s/n): "));
